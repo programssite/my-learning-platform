@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учебная платформа для програмирования</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        /* НЕОНОВЫЙ ПЕРЕЛИВАЮЩИЙСЯ ФОН */
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(-45deg, #a1c4fd, #c2e9fb, #fbc2eb, #a6c1ee);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #2d3748; 
+            line-height: 1.6; 
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ЛЕТАЮЩИЕ БЛОБЫ НА ФОНЕ */
+        .bg-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: floatBlob 12s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        .blob-1 { width: 400px; height: 400px; background: #a1c4fd; top: -100px; left: -100px; }
+        .blob-2 { width: 500px; height: 500px; background: #fbc2eb; bottom: -150px; right: -100px; animation-duration: 15s; animation-delay: 2s; }
+        .blob-3 { width: 300px; height: 300px; background: #c2e9fb; top: 40%; left: 60%; animation-duration: 10s; animation-delay: 4s; }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 40px) scale(1.1); }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Шапка */
+        header { 
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.95), rgba(59, 89, 152, 0.95), rgba(106, 76, 147, 0.95));
+            backdrop-filter: blur(10px);
+            color: white; 
+            padding: 20px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+            position: relative;
+            z-index: 10;
+        }
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #f06595, #cc5de8, #845ef7, #5c7cfa);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        header h1 { 
+            font-size: 1.5rem; cursor: pointer; font-weight: 600; letter-spacing: 0.5px; 
+            animation: neonGlow 3s infinite alternate;
+            user-select: none;
+        }
+        @keyframes neonGlow {
+            0% { text-shadow: 0 0 5px rgba(255,255,255,0.5), 0 0 10px rgba(132, 94, 247, 0.5); }
+            100% { text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255, 107, 107, 0.8), 0 0 30px rgba(255, 107, 107, 0.6); }
+        }
+
+        /* Красивое имя в левом верхнем углу */
+        #userGreeting { 
+            font-weight: 700; 
+            color: #ffd166; 
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 20px; 
+            border-radius: 30px;
+            border: 1px solid rgba(255, 209, 102, 0.5);
+            box-shadow: 0 0 15px rgba(255, 209, 102, 0.3);
+            animation: pulseName 2s infinite alternate;
+            display: none;
+        }
+        @keyframes pulseName {
+            0% { box-shadow: 0 0 10px rgba(255, 209, 102, 0.3); }
+            100% { box-shadow: 0 0 20px rgba(255, 209, 102, 0.7); }
+        }
+
+        .logout-btn { 
+            background: none; border: 1px solid #ffd166; color: #ffd166; 
+            padding: 5px 12px; border-radius: 5px; cursor: pointer; 
+            font-size: 0.9rem; display: none; transition: all 0.2s;
+        }
+        .logout-btn:hover { background: #ffd166; color: #1e3a5f; }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        .hidden { display: none !important; }
+
+        /* Экран 1: Выбор языка */
+        .lang-grid { display: grid; gap: 25px; }
+        
+        /* Ежедневное и Еженедельное задание */
+        .daily-card, .weekly-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 244, 255, 0.95));
+            border: 2px dashed #845ef7;
+            border-radius: 16px; 
+            padding: 25px 30px; 
+            display: flex; 
+            align-items: center; 
+            cursor: pointer; 
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 25px rgba(132, 94, 247, 0.15);
+            position: relative;
+            z-index: 1;
+            animation: slideInUp 0.6s ease-out backwards;
+        }
+        .weekly-card {
+            border-color: #ed8936;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 245, 240, 0.95));
+            box-shadow: 0 8px 25px rgba(237, 137, 54, 0.15);
+            animation-delay: 0.1s;
+        }
+        .daily-card:hover, .weekly-card:hover {
+            transform: translateY(-5px) scale(1.02); 
+            background: rgba(255, 255, 255, 1);
+        }
+        .daily-card:hover { box-shadow: 0 15px 35px rgba(106, 76, 147, 0.3); }
+        .weekly-card:hover { box-shadow: 0 15px 35px rgba(237, 137, 54, 0.3); }
+        
+        .daily-card.completed, .weekly-card.completed {
+            border-color: #38a169;
+            background: #f0fdf4;
+            cursor: default;
+        }
+        .daily-card.completed:hover, .weekly-card.completed:hover { transform: none; }
+        
+        .lang-icon.daily-icon {
+            font-size: 2.5rem; width: 70px; height: 70px;
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 14px; margin-right: 20px; 
+            background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .lang-icon.weekly-icon {
+            font-size: 2.5rem; width: 70px; height: 70px;
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 14px; margin-right: 20px; 
+            background: linear-gradient(135deg, #fbd38d, #f6ad55);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .daily-card:hover .daily-icon { transform: rotate(-10deg) scale(1.15); }
+        .weekly-card:hover .weekly-icon { transform: rotate(10deg) scale(1.15); }
+        
+        .lang-info h3 { color: #1e3a5f; font-size: 1.3rem; margin-bottom: 4px; }
+        .lang-info p { color: #718096; font-size: 0.95rem; }
+
+        /* Обычные карточки языков */
+        .lang-card { 
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(15px);
+            border-radius: 16px; padding: 25px 30px; 
+            display: flex; align-items: center; cursor: pointer; 
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            position: relative; z-index: 1;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: slideInUp 0.6s ease-out backwards;
+        }
+        .lang-card:nth-child(3) { animation-delay: 0.15s; }
+        .lang-card:nth-child(4) { animation-delay: 0.25s; }
+        .lang-card:nth-child(5) { animation-delay: 0.35s; }
+        .lang-card:nth-child(6) { animation-delay: 0.45s; }
+        .lang-card:nth-child(7) { animation-delay: 0.55s; }
+        .lang-card:nth-child(8) { animation-delay: 0.65s; }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lang-card:hover { 
+            transform: translateY(-5px) scale(1.02); 
+            box-shadow: 0 15px 35px rgba(106, 76, 147, 0.2);
+            border-color: #845ef7;
+            background: rgba(255, 255, 255, 1);
+        }
+        .lang-icon { 
+            font-size: 2.5rem; width: 70px; height: 70px;
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 14px; margin-right: 20px; 
+            background: linear-gradient(135deg, #f0f4ff, #fdf0ff);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .lang-card:hover .lang-icon { transform: rotate(10deg) scale(1.15); }
+
+        /* Экран 2: Список тем */
+        .back-btn { 
+            background: none; border: none; color: #1e3a5f; 
+            cursor: pointer; font-size: 1rem; font-weight: 600;
+            margin-bottom: 20px; display: flex; align-items: center; gap: 8px; 
+            transition: all 0.2s;
+        }
+        .back-btn:hover { gap: 12px; color: #6a4c93; transform: translateX(-5px); }
+        
+        .course-header { 
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(15px);
+            border-radius: 16px; padding: 25px; 
+            margin-bottom: 25px; box-shadow: 0 8px 25px rgba(0,0,0,0.05); 
+            border-left: 6px solid #845ef7;
+        }
+        .course-header h2 { color: #1e3a5f; font-size: 1.5rem; }
+
+        /* Группировка тем */
+        .module-group { margin-bottom: 30px; }
+        .module-title { 
+            font-size: 1.15rem; font-weight: 600; color: #1e3a5f; 
+            margin-bottom: 15px; padding-left: 12px; 
+            border-left: 4px solid #5c7cfa; 
+        }
+        
+        .topic-list { 
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(15px);
+            border-radius: 16px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.05); 
+        }
+        
+        .topic-item { 
+            padding: 18px 25px; border-bottom: 1px solid rgba(237, 242, 247, 0.5); 
+            display: flex; justify-content: space-between; align-items: center; 
+            cursor: pointer; transition: all 0.3s ease; 
+        }
+        .topic-item:last-child { border-bottom: none; }
+        .topic-item:hover { 
+            background: rgba(255, 255, 255, 1); 
+            padding-left: 35px; 
+            box-shadow: inset 4px 0 0 #845ef7; 
+        }
+        .topic-item.completed { background: rgba(240, 253, 244, 0.9); }
+        .topic-item.completed .topic-name { color: #276749; }
+        
+        .topic-name { font-weight: 500; color: #2d3748; display: flex; align-items: center; gap: 12px; }
+        
+        /* Индикаторы завершения */
+        .check-icon { color: #38a169; display: none; font-size: 1.2rem; }
+        .topic-item.completed .check-icon { display: inline; animation: popIn 0.4s ease-out; }
+        .circle-icon { display: inline-block; width: 18px; height: 18px; border: 2px solid #cbd5e0; border-radius: 50%; }
+        .topic-item.completed .circle-icon { display: none; }
+        
+        /* Плашки */
+        .badge { 
+            font-size: 0.75rem; padding: 5px 10px; border-radius: 20px; 
+            margin-left: auto; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; 
+            transition: transform 0.2s;
+        }
+        .topic-item:hover .badge { transform: scale(1.1); }
+        .badge-theory { background: #ebf8ff; color: #2b6cb0; }
+        .badge-practice { background: #f0fff4; color: #2f855a; }
+        .badge-daily { background: #faf5ff; color: #6b46c1; border: 1px solid #d6bcfa; }
+        .badge-weekly { background: #fffaf0; color: #c05621; border: 1px solid #fbd38d; }
+
+        /* Экран 3: Урок */
+        .lesson-container { 
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px);
+            border-radius: 20px; overflow: hidden; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1); 
+        }
+        .lesson-header { 
+            background: #f7fafc; padding: 20px 30px; border-bottom: 1px solid #edf2f7; 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        .lesson-header h3 { color: #1e3a5f; font-size: 1.3rem; }
+        .lesson-body { padding: 35px; }
+        
+        .theory-text { font-size: 1.05rem; margin-bottom: 25px; color: #4a5568; }
+        .theory-text code { background: #edf2f7; padding: 3px 8px; border-radius: 6px; font-family: monospace; color: #d53f8c; font-weight: 500; }
+        
+        .quiz-block { margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px dashed #e2e8f0; }
+        .quiz-block:last-child { border-bottom: none; }
+        .quiz-question { font-weight: 600; margin-bottom: 15px; color: #2d3748; font-size: 1.1rem;}
+        .quiz-option { 
+            display: block; padding: 15px; border: 2px solid #edf2f7; 
+            border-radius: 12px; margin-bottom: 10px; cursor: pointer; 
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); font-weight: 500;
+            position: relative; overflow: hidden; color: #2d3748;
+        }
+        .quiz-option:hover { border-color: #cbd5e0; background: #f8fafc; transform: translateX(5px); }
+        
+        .quiz-option:has(input:checked) { 
+            border-color: #845ef7; background: #f3f0ff; 
+            box-shadow: 0 0 15px rgba(132, 94, 247, 0.2); transform: scale(1.01);
+        }
+        .quiz-option input { margin-right: 12px; transform: scale(1.2); accent-color: #845ef7; }
+        
+        .task-desc { 
+            background: #fffaf0; border-left: 5px solid #ed8936; 
+            padding: 20px; border-radius: 0 12px 12px 0; margin-bottom: 25px; 
+            color: #744210; font-size: 1.05rem;
+        }
+        
+        .editor-area { display: flex; gap: 25px; flex-wrap: wrap; }
+        .code-editor { flex: 1; min-width: 300px; }
+        .code-editor label { font-weight: 600; display: block; margin-bottom: 10px; color: #4a5568; }
+        .code-editor textarea { 
+            width: 100%; height: 250px; font-family: 'Courier New', monospace; 
+            font-size: 1rem; padding: 20px; border: 2px solid #e2e8f0; 
+            border-radius: 12px; resize: vertical; background: #1a202c; 
+            color: #e2e8f0; outline: none; transition: all 0.3s;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+        .code-editor textarea:focus { 
+            border-color: #845ef7; 
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 0 15px rgba(132, 94, 247, 0.4); 
+        }
+        
+        .output-area { 
+            flex: 1; min-width: 300px; background: #1a202c; color: #e2e8f0; 
+            padding: 20px; border-radius: 12px; font-family: 'Courier New', monospace; 
+            white-space: pre-wrap; border: 2px solid #2d3748; box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+            min-height: 250px;
+        }
+
+        /* Кнопки */
+        .btn-gradient {
+            background: linear-gradient(90deg, #ff6b6b, #f06595, #cc5de8, #845ef7, #5c7cfa);
+            background-size: 200% auto;
+            color: white; border: none; padding: 14px 25px; border-radius: 12px; 
+            cursor: pointer; font-size: 1rem; font-weight: 600; 
+            width: 100%; transition: all 0.4s; display: block; margin-top: 20px;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 4px 15px rgba(132, 94, 247, 0.2);
+            position: relative; overflow: hidden;
+        }
+        .btn-gradient::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 20%; height: 200%;
+            background: rgba(255,255,255,0.4);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+        .btn-gradient:hover::after { left: 120%; opacity: 1; }
+        .btn-gradient:hover { 
+            background-position: right center;
+            box-shadow: 0 8px 25px rgba(132, 94, 247, 0.5);
+            transform: translateY(-2px);
+        }
+        .btn-gradient:active { transform: translateY(0) scale(0.98); }
+        
+        .next-lesson-btn { 
+            display: none; 
+            background: linear-gradient(90deg, #ed8936, #dd6b20); 
+            animation: slideUpBtn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes slideUpBtn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .next-lesson-btn:hover { box-shadow: 0 8px 25px rgba(237, 137, 54, 0.5); }
+
+        /* Результаты */
+        .result-box { margin-top: 20px; padding: 20px; border-radius: 12px; display: none; font-weight: 500; text-align: center; }
+        .result-box:not(.hidden) { display: block; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .result-success { background: #c6f6d5; color: #22543d; border: 2px solid #9ae6b4; }
+        .result-error { background: #fed7d7; color: #742a2a; border: 2px solid #feb2b2; }
+
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ОКНО АВТОРИЗАЦИИ */
+        .auth-overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+            display: none; justify-content: center; align-items: center; z-index: 1000; 
+            pointer-events: none;
+        }
+        .auth-overlay.show {
+            display: flex;
+            pointer-events: auto;
+        }
+        
+        .auth-box { 
+            background: white; padding: 35px; border-radius: 20px; 
+            width: 100%; max-width: 420px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); 
+            animation: slideInUp 0.5s ease-out;
+        }
+        .auth-box h2 { margin-bottom: 25px; color: #1e3a5f; text-align: center; font-size: 1.6rem; }
+        
+        .auth-tabs { display: flex; margin-bottom: 25px; border-bottom: 2px solid #edf2f7; }
+        .auth-tab { 
+            flex: 1; padding: 12px; text-align: center; cursor: pointer; 
+            font-weight: 600; color: #a0aec0; border-bottom: 2px solid transparent; 
+            margin-bottom: -2px; transition: all 0.3s;
+        }
+        .auth-tab:hover { color: #845ef7; }
+        .auth-tab.active { color: #845ef7; border-bottom-color: #845ef7; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #4a5568; font-size: 0.95rem; }
+        .form-group input { 
+            width: 100%; padding: 12px 15px; border: 2px solid #e2e8f0; 
+            border-radius: 10px; font-size: 1rem; outline: none; transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+        .form-group input:focus { border-color: #845ef7; box-shadow: 0 0 0 3px rgba(132, 94, 247, 0.2); }
+        
+        .auth-btn { 
+            background: linear-gradient(90deg, #ff6b6b, #f06595, #cc5de8, #845ef7, #5c7cfa);
+            background-size: 200% auto; color: white; border: none; padding: 14px; 
+            border-radius: 10px; cursor: pointer; width: 100%; font-size: 1rem; 
+            font-weight: 600; margin-top: 10px; font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+        .auth-btn:hover { background-position: right center; transform: translateY(-2px); }
+        
+        .auth-message { 
+            margin-top: 20px; padding: 15px; border-radius: 10px; 
+            text-align: center; font-weight: 600; display: none; 
+        }
+        .auth-success { background: #c6f6d5; color: #22543d; border: 1px solid #9ae6b4; }
+        .auth-error { background: #fed7d7; color: #742a2a; border: 1px solid #feb2b2; }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновые блобы -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- Окно авторизации / регистрации -->
+    <div id="authScreen" class="auth-overlay">
+        <div class="auth-box">
+            <h2 id="authTitle">Вход в аккаунт</h2>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Войти</div>
+                <div class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Регистрация</div>
+            </div>
+
+            <!-- Форма входа -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Ваша почта:</label>
+                    <input type="email" id="loginEmail" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль:</label>
+                    <input type="password" id="loginPassword" placeholder="Введите пароль" required>
+                </div>
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+
+            <!-- Форма регистрации -->
+            <form id="registerForm" onsubmit="handleRegister(event)" style="display:none;">
+                <div class="form-group">
+                    <label for="regName">Ваше имя:</label>
+                    <input type="text" id="regName" placeholder="Введите имя" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Ваша почта:</label>
+                    <input type="email" id="regEmail" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Пароль:</label>
+                    <input type="password" id="regPassword" placeholder="Минимум 4 символа" required>
+                </div>
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+
+            <div id="authMessage" class="auth-message"></div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-left">
+            <h1 onclick="showScreen('languages')">Учебная платформа</h1>
+            <span id="userGreeting"></span>
+        </div>
+        <button class="logout-btn" id="logoutBtn" onclick="logout()">Выйти</button>
+    </header>
+
+    <div class="container">
+        <!-- Экран 1: Выбор языка -->
+        <div id="languagesScreen" class="fade-in">
+            <div class="lang-grid">
+                
+                <div class="daily-card" id="dailyTaskCard" onclick="startDailyTask()">
+                    <div class="lang-icon daily-icon">🌟</div>
+                    <div class="lang-info">
+                        <h3 id="dailyTaskTitle">Ежедневное задание</h3>
+                        <p id="dailyTaskDesc">3 случайных вопроса из теории. Проверьте свои знания!</p>
+                    </div>
+                </div>
+
+                <div class="weekly-card" id="weeklyTaskCard" onclick="startWeeklyTask()">
+                    <div class="lang-icon weekly-icon">🏆</div>
+                    <div class="lang-info">
+                        <h3 id="weeklyTaskTitle">Еженедельное задание</h3>
+                        <p id="weeklyTaskDesc">5 сложных вопросов из всех курсов. Проверь себя!</p>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="openCourse('js')">
+                    <div class="lang-icon" style="color: #f7df1e; text-shadow: 1px 1px 2px #000;">JS</div>
+                    <div class="lang-info">
+                        <h3>JavaScript Certification</h3>
+                        <p>Основы синтаксиса, типы данных и работа с DOM.</p>
+                    </div>
+                </div>
+                <div class="lang-card" onclick="openCourse('python')">
+                    <div class="lang-icon" style="font-size: 3rem;">🐍</div>
+                    <div class="lang-info">
+                        <h3>Python Certification</h3>
+                        <p>Базовые структуры данных и логика для начинающих.</p>
+                    </div>
+                </div>
+                <div class="lang-card" onclick="openCourse('html')">
+                    <div class="lang-icon" style="color: #e34f26; font-size: 3rem;">🌐</div>
+                    <div class="lang-info">
+                        <h3>Responsive Web Design</h3>
+                        <p>HTML и CSS для создания красивых сайтов.</p>
+                    </div>
+                </div>
+                <div class="lang-card" onclick="openCourse('react')">
+                    <div class="lang-icon" style="color: #61dafb; font-size: 3rem;">⚛️</div>
+                    <div class="lang-info">
+                        <h3>Front-End Development Libraries</h3>
+                        <p>React и современные компоненты.</p>
+                    </div>
+                </div>
+                <div class="lang-card" onclick="openCourse('sql')">
+                    <div class="lang-icon" style="font-size: 3rem;">🗄️</div>
+                    <div class="lang-info">
+                        <h3>Relational Databases</h3>
+                        <p>SQL, таблицы и запросы к базам данных.</p>
+                    </div>
+                </div>
+                <div class="lang-card" onclick="openCourse('java')">
+                    <div class="lang-icon" style="color: #007396; font-size: 3rem;">☕</div>
+                    <div class="lang-info">
+                        <h3>Java Certification</h3>
+                        <p>Классы, объекты и серверная логика.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран 2: Список тем -->
+        <div id="topicsScreen" class="hidden fade-in">
+            <button class="back-btn" onclick="showScreen('languages')">
+                <span style="font-size:1.2rem;">←</span> Назад к выбору языка
+            </button>
+            <div class="course-header">
+                <h2 id="courseTitle">Название курса</h2>
+            </div>
+            <div id="modulesContainer"></div>
+        </div>
+
+        <!-- Экран 3: Урок -->
+        <div id="lessonScreen" class="hidden fade-in">
+            <button class="back-btn" onclick="backToTopics()">
+                <span style="font-size:1.2rem;">←</span> Назад к темам
+            </button>
+            <div class="lesson-container">
+                <div class="lesson-header">
+                    <h3 id="lessonTitle">Название темы</h3>
+                    <span class="badge" id="lessonBadge">Theory</span>
+                </div>
+                <div class="lesson-body" id="lessonContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- СИСТЕМА БЕЗОПАСНОСТИ ---
+        function hashStr(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash |= 0;
+            }
+            return "h" + Math.abs(hash);
+        }
+
+        function sanitizeInput(str) {
+            return str.replace(/[<>]/g, '');
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+        }
+
+        // --- БАЗА ДАННЫХ КУРСОВ (48 МОДУЛЕЙ) ---
+        const courses = {
+            js: {
+                title: "JavaScript",
+                modules: [
+                    { name: "Модуль 1: Переменные", topics: [ { id: "js1t", name: "Теория", type: "theory", content: { text: "Переменные <code>let</code> и <code>const</code>.", questions: [{ q: "Что для константы?", options: ["let", "const"], answer: 1 }] } }, { id: "js1p", name: "Практика", type: "practice", content: { task: "Создайте <code>const x = 5</code>", starterCode: "// Код\n", expectedOutput: "const x = 5", check: (code) => code.includes('const') && code.includes('x') } } ] },
+                    { name: "Модуль 2: Типы данных", topics: [ { id: "js2t", name: "Теория", type: "theory", content: { text: "Типы: String, Number, Boolean.", questions: [{ q: "Тип '42'?", options: ["Number", "String"], answer: 1 }] } }, { id: "js2p", name: "Практика", type: "practice", content: { task: "Создайте <code>let a = 10</code>", starterCode: "// Код\n", expectedOutput: "let a = 10", check: (code) => code.includes('let') && code.includes('10') } } ] },
+                    { name: "Модуль 3: Операторы", topics: [ { id: "js3t", name: "Теория", type: "theory", content: { text: "Операторы + - * /.", questions: [{ q: "Сложение?", options: ["+", "-"], answer: 0 }] } }, { id: "js3p", name: "Практика", type: "practice", content: { task: "Сложите 2 + 2", starterCode: "// Код\n", expectedOutput: "4", check: (code) => code.includes('2 + 2') || code.includes('4') } } ] },
+                    { name: "Модуль 4: Условия", topics: [ { id: "js4t", name: "Теория", type: "theory", content: { text: "Конструкция if...else.", questions: [{ q: "Если неверно, то?", options: ["if", "else"], answer: 1 }] } }, { id: "js4p", name: "Практика", type: "practice", content: { task: "Напишите <code>if (true) {}</code>", starterCode: "// Код\n", expectedOutput: "if", check: (code) => code.includes('if') } } ] },
+                    { name: "Модуль 5: Циклы", topics: [ { id: "js5t", name: "Теория", type: "theory", content: { text: "Цикл for для повторения.", questions: [{ q: "Для повторения?", options: ["for", "if"], answer: 0 }] } }, { id: "js5p", name: "Практика", type: "practice", content: { task: "Напишите <code>for (let i=0; i<3; i++)</code>", starterCode: "// Код\n", expectedOutput: "for", check: (code) => code.includes('for') } } ] },
+                    { name: "Модуль 6: Функции", topics: [ { id: "js6t", name: "Теория", type: "theory", content: { text: "Функции через function.", questions: [{ q: "Ключевое слово?", options: ["func", "function"], answer: 1 }] } }, { id: "js6p", name: "Практика", type: "practice", content: { task: "Создайте <code>function test() {}</code>", starterCode: "// Код\n", expectedOutput: "function", check: (code) => code.includes('function') } } ] },
+                    { name: "Модуль 7: Массивы", topics: [ { id: "js7t", name: "Теория", type: "theory", content: { text: "Массивы <code>[1, 2]</code>.", questions: [{ q: "Как создать?", options: ["()", "[]"], answer: 1 }] } }, { id: "js7p", name: "Практика", type: "practice", content: { task: "Создайте <code>let arr = [1]</code>", starterCode: "// Код\n", expectedOutput: "[]", check: (code) => code.includes('[') } } ] },
+                    { name: "Модуль 8: Объекты", topics: [ { id: "js8t", name: "Теория", type: "theory", content: { text: "Объекты <code>{key: 'value'}</code>.", questions: [{ q: "Синтаксис?", options: ["{}", "[]"], answer: 0 }] } }, { id: "js8p", name: "Практика", type: "practice", content: { task: "Создайте <code>let obj = {}</code>", starterCode: "// Код\n", expectedOutput: "{}", check: (code) => code.includes('{') } } ] }
+                ]
+            },
+            python: {
+                title: "Python",
+                modules: [
+                    { name: "Модуль 1: Переменные", topics: [ { id: "py1t", name: "Теория", type: "theory", content: { text: "Переменные без указания типа.", questions: [{ q: "Нужен тип?", options: ["Да", "Нет"], answer: 1 }] } }, { id: "py1p", name: "Практика", type: "practice", content: { task: "Создайте <code>x = 5</code>", starterCode: "# Код\n", expectedOutput: "x = 5", check: (code) => code.includes('x = 5') } } ] },
+                    { name: "Модуль 2: Типы данных", topics: [ { id: "py2t", name: "Теория", type: "theory", content: { text: "int, float, str, bool.", questions: [{ q: "Тип 3.14?", options: ["int", "float"], answer: 1 }] } }, { id: "py2p", name: "Практика", type: "practice", content: { task: "Выведите <code>type(42)</code>", starterCode: "# Код\n", expectedOutput: "int", check: (code) => code.includes('type') } } ] },
+                    { name: "Модуль 3: Списки", topics: [ { id: "py3t", name: "Теория", type: "theory", content: { text: "Списки <code>[1, 2]</code>.", questions: [{ q: "Метод добавления?", options: ["push", "append"], answer: 1 }] } }, { id: "py3p", name: "Практика", type: "practice", content: { task: "Создайте <code>a = []</code>", starterCode: "# Код\n", expectedOutput: "[]", check: (code) => code.includes('[') } } ] },
+                    { name: "Модуль 4: Условия", topics: [ { id: "py4t", name: "Теория", type: "theory", content: { text: "if, elif, else.", questions: [{ q: "Аналог else if?", options: ["elif", "elseif"], answer: 0 }] } }, { id: "py4p", name: "Практика", type: "practice", content: { task: "Напишите <code>if True:</code>", starterCode: "# Код\n", expectedOutput: "if", check: (code) => code.includes('if') } } ] },
+                    { name: "Модуль 5: Циклы", topics: [ { id: "py5t", name: "Теория", type: "theory", content: { text: "for и while.", questions: [{ q: "Для перебора?", options: ["for", "while"], answer: 0 }] } }, { id: "py5p", name: "Практика", type: "practice", content: { task: "<code>for i in range(3):</code>", starterCode: "# Код\n", expectedOutput: "for", check: (code) => code.includes('for') } } ] },
+                    { name: "Модуль 6: Функции", topics: [ { id: "py6t", name: "Теория", type: "theory", content: { text: "Функции через def.", questions: [{ q: "Ключевое слово?", options: ["def", "function"], answer: 0 }] } }, { id: "py6p", name: "Практика", type: "practice", content: { task: "<code>def test():</code>", starterCode: "# Код\n", expectedOutput: "def", check: (code) => code.includes('def') } } ] },
+                    { name: "Модуль 7: Словари", topics: [ { id: "py7t", name: "Теория", type: "theory", content: { text: "Словари <code>{'a': 1}</code>.", questions: [{ q: "Синтаксис?", options: ["{}", "[]"], answer: 0 }] } }, { id: "py7p", name: "Практика", type: "practice", content: { task: "<code>d = {}</code>", starterCode: "# Код\n", expectedOutput: "{}", check: (code) => code.includes('{') } } ] },
+                    { name: "Модуль 8: Строки", topics: [ { id: "py8t", name: "Теория", type: "theory", content: { text: "Методы строк .upper(), .lower().", questions: [{ q: "В верхний регистр?", options: [".upper()", ".lower()"], answer: 0 }] } }, { id: "py8p", name: "Практика", type: "practice", content: { task: "<code>'hi'.upper()</code>", starterCode: "# Код\n", expectedOutput: "HI", check: (code) => code.includes('upper') } } ] }
+                ]
+            },
+            html: {
+                title: "HTML",
+                modules: [
+                    { name: "Модуль 1: Структура", topics: [ { id: "html1t", name: "Теория", type: "theory", content: { text: "Тег <code>&lt;html&gt;</code>.", questions: [{ q: "Главный тег?", options: ["<body>", "<html>"], answer: 1 }] } }, { id: "html1p", name: "Практика", type: "practice", content: { task: "Напишите <code>&lt;html&gt;</code>", starterCode: "<!-- Код -->\n", expectedOutput: "<html>", check: (code) => code.includes('<html>') } } ] },
+                    { name: "Модуль 2: Заголовки", topics: [ { id: "html2t", name: "Теория", type: "theory", content: { text: "Теги <code>&lt;h1&gt;</code>...<code>&lt;h6&gt;</code>.", questions: [{ q: "Самый важный?", options: ["<h1>", "<h6>"], answer: 0 }] } }, { id: "html2p", name: "Практика", type: "practice", content: { task: "<code>&lt;h1&gt;Hi&lt;/h1&gt;</code>", starterCode: "<!-- Код -->\n", expectedOutput: "<h1>", check: (code) => code.includes('<h1>') } } ] },
+                    { name: "Модуль 3: Текст", topics: [ { id: "html3t", name: "Теория", type: "theory", content: { text: "Параграф <code>&lt;p&gt;</code>.", questions: [{ q: "Тег текста?", options: ["<p>", "<text>"], answer: 0 }] } }, { id: "html3p", name: "Практика", type: "practice", content: { task: "<code>&lt;p&gt;Text&lt;/p&gt;</code>", starterCode: "<!-- Код -->\n", expectedOutput: "<p>", check: (code) => code.includes('<p>') } } ] },
+                    { name: "Модуль 4: Ссылки", topics: [ { id: "html4t", name: "Теория", type: "theory", content: { text: "<code>&lt;a href='...'&gt;</code>.", questions: [{ q: "Атрибут?", options: ["src", "href"], answer: 1 }] } }, { id: "html4p", name: "Практика", type: "practice", content: { task: "<code>&lt;a href='#'&gt;</code>", starterCode: "<!-- Код -->\n", expectedOutput: "<a>", check: (code) => code.includes('<a') } } ] },
+                    { name: "Модуль 5: Картинки", topics: [ { id: "html5t", name: "Теория", type: "theory", content: { text: "<code>&lt;img src='...'&gt;</code>.", questions: [{ q: "Атрибут?", options: ["src", "href"], answer: 0 }] } }, { id: "html5p", name: "Практика", type: "practice", content: { task: "<code>&lt;img src='1.jpg'&gt;</code>", starterCode: "<!-- Код -->\n", expectedOutput: "<img>", check: (code) => code.includes('<img') } } ] },
+                    { name: "Модуль 6: Списки", topics: [ { id: "html6t", name: "Теория", type: "theory", content: { text: "<code>&lt;ul&gt;</code> и <code>&lt;li&gt;</code>.", questions: [{ q: "Пункт списка?", options: ["<ul>", "<li>"], answer: 1 }] } }, { id: "html6p", name: "Практика", type: "practice", content: { task: "<code>&lt;ul&gt;&lt;li&gt;&lt;/li&gt;&lt;/ul&gt;</code>", starterCode: "<!-- Код -->\n", expectedOutput: "<ul>", check: (code) => code.includes('<ul>') } } ] },
+                    { name: "Модуль 7: Формы", topics: [ { id: "html7t", name: "Теория", type: "theory", content: { text: "<code>&lt;form&gt;</code> и <code>&lt;input&gt;</code>.", questions: [{ q: "Поле ввода?", options: ["<input>", "<text>"], answer: 0 }] } }, { id: "html7p", name: "Практика", type: "practice", content: { task: "<code>&lt;input type='text'&gt;</code>", starterCode: "<!-- Код -->\n", expectedOutput: "<input>", check: (code) => code.includes('<input') } } ] },
+                    { name: "Модуль 8: Таблицы", topics: [ { id: "html8t", name: "Теория", type: "theory", content: { text: "<code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code>.", questions: [{ q: "Строка таблицы?", options: ["<td>", "<tr>"], answer: 1 }] } }, { id: "html8p", name: "Практика", type: "practice", content: { task: "<code>&lt;table&gt;&lt;/table&gt;</code>", starterCode: "<!-- Код -->\n", expectedOutput: "<table>", check: (code) => code.includes('<table>') } } ] }
+                ]
+            },
+            react: {
+                title: "React",
+                modules: [
+                    { name: "Модуль 1: Компоненты", topics: [ { id: "r1t", name: "Теория", type: "theory", content: { text: "Компоненты - функции.", questions: [{ q: "Из чего React?", options: ["Из классов", "Из компонентов"], answer: 1 }] } }, { id: "r1p", name: "Практика", type: "practice", content: { task: "<code>function App() {}</code>", starterCode: "// Код\n", expectedOutput: "function", check: (code) => code.includes('function') } } ] },
+                    { name: "Модуль 2: JSX", topics: [ { id: "r2t", name: "Теория", type: "theory", content: { text: "HTML внутри JS. className.", questions: [{ q: "Вместо class?", options: ["class", "className"], answer: 1 }] } }, { id: "r2p", name: "Практика", type: "practice", content: { task: "<code>&lt;div className='a'&gt;</code>", starterCode: "// Код\n", expectedOutput: "<div>", check: (code) => code.includes('className') } } ] },
+                    { name: "Модуль 3: Props", topics: [ { id: "r3t", name: "Теория", type: "theory", content: { text: "Передача данных через props.", questions: [{ q: "Как передать?", options: ["props", "state"], answer: 0 }] } }, { id: "r3p", name: "Практика", type: "practice", content: { task: "<code>props.name</code>", starterCode: "// Код\n", expectedOutput: "props", check: (code) => code.includes('props') } } ] },
+                    { name: "Модуль 4: State", topics: [ { id: "r4t", name: "Теория", type: "theory", content: { text: "Хук useState.", questions: [{ q: "Хук состояния?", options: ["useEffect", "useState"], answer: 1 }] } }, { id: "r4p", name: "Практика", type: "practice", content: { task: "<code>useState(0)</code>", starterCode: "// Код\n", expectedOutput: "useState", check: (code) => code.includes('useState') } } ] },
+                    { name: "Модуль 5: События", topics: [ { id: "r5t", name: "Теория", type: "theory", content: { text: "onClick и другие.", questions: [{ q: "Событие клика?", options: ["onclick", "onClick"], answer: 1 }] } }, { id: "r5p", name: "Практика", type: "practice", content: { task: "<code>onClick={fn}</code>", starterCode: "// Код\n", expectedOutput: "onClick", check: (code) => code.includes('onClick') } } ] },
+                    { name: "Модуль 6: Условия", topics: [ { id: "r6t", name: "Теория", type: "theory", content: { text: "Рендер по условию через && или ? :.", questions: [{ q: "Тернарный оператор?", options: ["? :", "&&"], answer: 0 }] } }, { id: "r6p", name: "Практика", type: "practice", content: { task: "<code>{true ? 'A' : 'B'}</code>", starterCode: "// Код\n", expectedOutput: "?", check: (code) => code.includes('?') } } ] },
+                    { name: "Модуль 7: Списки", topics: [ { id: "r7t", name: "Теория", type: "theory", content: { text: "Метод map и ключи key.", questions: [{ q: "Обязательный атрибут?", options: ["id", "key"], answer: 1 }] } }, { id: "r7p", name: "Практика", type: "practice", content: { task: "<code>arr.map(i => &lt;li key={i}&gt;)</code>", starterCode: "// Код\n", expectedOutput: "map", check: (code) => code.includes('map') } } ] },
+                    { name: "Модуль 8: Формы", topics: [ { id: "r8t", name: "Теория", type: "theory", content: { text: "Контролируемые компоненты (value + onChange).", questions: [{ q: "Что нужно для ввода?", options: ["onChange", "onInput"], answer: 0 }] } }, { id: "r8p", name: "Практика", type: "practice", content: { task: "<code>onChange={e => ...}</code>", starterCode: "// Код\n", expectedOutput: "onChange", check: (code) => code.includes('onChange') } } ] }
+                ]
+            },
+            sql: {
+                title: "SQL",
+                modules: [
+                    { name: "Модуль 1: SELECT", topics: [ { id: "s1t", name: "Теория", type: "theory", content: { text: "Выборка данных.", questions: [{ q: "Как выбрать?", options: ["GET", "SELECT"], answer: 1 }] } }, { id: "s1p", name: "Практика", type: "practice", content: { task: "<code>SELECT * FROM table</code>", starterCode: "-- Код\n", expectedOutput: "SELECT", check: (code) => code.toUpperCase().includes('SELECT') } } ] },
+                    { name: "Модуль 2: WHERE", topics: [ { id: "s2t", name: "Теория", type: "theory", content: { text: "Фильтрация.", questions: [{ q: "Как фильтровать?", options: ["WHERE", "IF"], answer: 0 }] } }, { id: "s2p", name: "Практика", type: "practice", content: { task: "<code>WHERE age > 18</code>", starterCode: "-- Код\n", expectedOutput: "WHERE", check: (code) => code.toUpperCase().includes('WHERE') } } ] },
+                    { name: "Модуль 3: ORDER BY", topics: [ { id: "s3t", name: "Теория", type: "theory", content: { text: "Сортировка данных.", questions: [{ q: "По убыванию?", options: ["DESC", "ASC"], answer: 0 }] } }, { id: "s3p", name: "Практика", type: "practice", content: { task: "<code>ORDER BY name</code>", starterCode: "-- Код\n", expectedOutput: "ORDER BY", check: (code) => code.toUpperCase().includes('ORDER BY') } } ] },
+                    { name: "Модуль 4: INSERT", topics: [ { id: "s4t", name: "Теория", type: "theory", content: { text: "Добавление строк.", questions: [{ q: "Как добавить?", options: ["INSERT", "ADD"], answer: 0 }] } }, { id: "s4p", name: "Практика", type: "practice", content: { task: "<code>INSERT INTO table VALUES</code>", starterCode: "-- Код\n", expectedOutput: "INSERT", check: (code) => code.toUpperCase().includes('INSERT') } } ] },
+                    { name: "Модуль 5: UPDATE", topics: [ { id: "s5t", name: "Теория", type: "theory", content: { text: "Обновление данных.", questions: [{ q: "Как обновить?", options: ["UPDATE", "SET"], answer: 0 }] } }, { id: "s5p", name: "Практика", type: "practice", content: { task: "<code>UPDATE table SET name='A'</code>", starterCode: "-- Код\n", expectedOutput: "UPDATE", check: (code) => code.toUpperCase().includes('UPDATE') } } ] },
+                    { name: "Модуль 6: DELETE", topics: [ { id: "s6t", name: "Теория", type: "theory", content: { text: "Удаление строк.", questions: [{ q: "Как удалить?", options: ["REMOVE", "DELETE"], answer: 1 }] } }, { id: "s6p", name: "Практика", type: "practice", content: { task: "<code>DELETE FROM table</code>", starterCode: "-- Код\n", expectedOutput: "DELETE", check: (code) => code.toUpperCase().includes('DELETE') } } ] },
+                    { name: "Модуль 7: JOIN", topics: [ { id: "s7t", name: "Теория", type: "theory", content: { text: "Объединение таблиц.", questions: [{ q: "Как объединить?", options: ["JOIN", "MERGE"], answer: 0 }] } }, { id: "s7p", name: "Практика", type: "practice", content: { task: "<code>INNER JOIN</code>", starterCode: "-- Код\n", expectedOutput: "JOIN", check: (code) => code.toUpperCase().includes('JOIN') } } ] },
+                    { name: "Модуль 8: GROUP BY", topics: [ { id: "s8t", name: "Теория", type: "theory", content: { text: "Группировка.", questions: [{ q: "Как сгруппировать?", options: ["GROUP BY", "ORDER BY"], answer: 0 }] } }, { id: "s8p", name: "Практика", type: "practice", content: { task: "<code>GROUP BY country</code>", starterCode: "-- Код\n", expectedOutput: "GROUP BY", check: (code) => code.toUpperCase().includes('GROUP BY') } } ] }
+                ]
+            },
+            java: {
+                title: "Java",
+                modules: [
+                    { name: "Модуль 1: Структура", topics: [ { id: "j1t", name: "Теория", type: "theory", content: { text: "Метод <code>main</code>.", questions: [{ q: "Точка входа?", options: ["start", "main"], answer: 1 }] } }, { id: "j1p", name: "Практика", type: "practice", content: { task: "<code>public static void main</code>", starterCode: "// Код\n", expectedOutput: "main", check: (code) => code.includes('main') } } ] },
+                    { name: "Модуль 2: Переменные", topics: [ { id: "j2t", name: "Теория", type: "theory", content: { text: "Типы int, double, String.", questions: [{ q: "Целые числа?", options: ["int", "double"], answer: 0 }] } }, { id: "j2p", name: "Практика", type: "practice", content: { task: "<code>int x = 5;</code>", starterCode: "// Код\n", expectedOutput: "int", check: (code) => code.includes('int') } } ] },
+                    { name: "Модуль 3: Операторы", topics: [ { id: "j3t", name: "Теория", type: "theory", content: { text: "+ - * /.", questions: [{ q: "Остаток от деления?", options: ["%", "/"], answer: 0 }] } }, { id: "j3p", name: "Практика", type: "practice", content: { task: "<code>x + y</code>", starterCode: "// Код\n", expectedOutput: "+", check: (code) => code.includes('+') } } ] },
+                    { name: "Модуль 4: Условия", topics: [ { id: "j4t", name: "Теория", type: "theory", content: { text: "if, else.", questions: [{ q: "Блок иначе?", options: ["else", "elif"], answer: 0 }] } }, { id: "j4p", name: "Практика", type: "practice", content: { task: "<code>if (x > 0)</code>", starterCode: "// Код\n", expectedOutput: "if", check: (code) => code.includes('if') } } ] },
+                    { name: "Модуль 5: Циклы", topics: [ { id: "j5t", name: "Теория", type: "theory", content: { text: "for, while.", questions: [{ q: "Цикл for?", options: ["for", "loop"], answer: 0 }] } }, { id: "j5p", name: "Практика", type: "practice", content: { task: "<code>for (int i=0; i<5; i++)</code>", starterCode: "// Код\n", expectedOutput: "for", check: (code) => code.includes('for') } } ] },
+                    { name: "Модуль 6: Массивы", topics: [ { id: "j6t", name: "Теория", type: "theory", content: { text: "Массивы <code>int[]</code>.", questions: [{ q: "Объявление?", options: ["int[]", "array"], answer: 0 }] } }, { id: "j6p", name: "Практика", type: "practice", content: { task: "<code>int[] arr = {1};</code>", starterCode: "// Код\n", expectedOutput: "int[]", check: (code) => code.includes('int[]') } } ] },
+                    { name: "Модуль 7: Методы", topics: [ { id: "j7t", name: "Теория", type: "theory", content: { text: "Создание своих методов.", questions: [{ q: "Возврат значения?", options: ["return", "give"], answer: 0 }] } }, { id: "j7p", name: "Практика", type: "practice", content: { task: "<code>void myMethod() {}</code>", starterCode: "// Код\n", expectedOutput: "void", check: (code) => code.includes('void') } } ] },
+                    { name: "Модуль 8: Классы", topics: [ { id: "j8t", name: "Теория", type: "theory", content: { text: "Объекты и классы.", questions: [{ q: "Ключевое слово?", options: ["class", "struct"], answer: 0 }] } }, { id: "j8p", name: "Практика", type: "practice", content: { task: "<code>class MyClass {}</code>", starterCode: "// Код\n", expectedOutput: "class", check: (code) => code.includes('class') } } ] }
+                ]
+            }
+        };
+
+        // --- СОСТОЯНИЕ ---
+        let currentCourseId = null;
+        let currentTopicId = null;
+        let completedTopics = JSON.parse(localStorage.getItem('completedTopics')) || {};
+        let usersDB = JSON.parse(localStorage.getItem('usersDB')) || [];
+        
+        let dailyQuestions = [];
+        let weeklyQuestions = [];
+        let isDailyTask = false;
+        let isWeeklyTask = false;
+
+        // --- ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ ---
+        window.addEventListener('DOMContentLoaded', () => {
+            const currentUser = localStorage.getItem('currentUser');
+            const authScreen = document.getElementById('authScreen');
+            
+            if (currentUser) {
+                authScreen.classList.remove('show');
+                updateHeader(currentUser);
+            } else {
+                authScreen.classList.add('show');
+            }
+
+            const today = new Date().toDateString();
+            if (localStorage.getItem('dailyTaskCompletedDate') === today) {
+                const card = document.getElementById('dailyTaskCard');
+                if(card) {
+                    card.classList.add('completed');
+                    card.onclick = () => alert('Вы уже выполнили ежедневное задание на сегодня!');
+                    document.getElementById('dailyTaskTitle').textContent = 'Задание выполнено!';
+                    document.getElementById('dailyTaskDesc').textContent = 'Отличная работа. Ждем вас завтра!';
+                }
+            }
+
+            const d = new Date();
+            const day = d.getDay() || 7; 
+            d.setDate(d.getDate() - (day - 1)); 
+            const weekKey = d.toDateString(); 
+            if (localStorage.getItem('weeklyTaskCompletedDate') === weekKey) {
+                const card = document.getElementById('weeklyTaskCard');
+                if(card) {
+                    card.classList.add('completed');
+                    card.onclick = () => alert('Вы уже выполнили еженедельное задание!');
+                    document.getElementById('weeklyTaskTitle').textContent = 'Задание выполнено!';
+                    document.getElementById('weeklyTaskDesc').textContent = 'Вы настоящий молодец!';
+                }
+            }
+        });
+
+        // --- СИСТЕМА АВТОРИЗАЦИИ ---
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+            const msg = document.getElementById('authMessage');
+            const title = document.getElementById('authTitle');
+            
+            msg.style.display = 'none';
+
+            if (tab === 'login') {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+                title.textContent = 'Вход в аккаунт';
+            } else {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                tabLogin.classList.remove('active');
+                tabRegister.classList.add('active');
+                title.textContent = 'Создать аккаунт';
+            }
+        }
+
+        function showAuthMessage(text, isError = false) {
+            const msg = document.getElementById('authMessage');
+            msg.textContent = text;
+            msg.className = 'auth-message ' + (isError ? 'auth-error' : 'auth-success');
+            msg.style.display = 'block';
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = sanitizeInput(document.getElementById('regName').value.trim());
+            const email = sanitizeInput(document.getElementById('regEmail').value.trim());
+            const password = document.getElementById('regPassword').value;
+
+            if (name.length < 2) return showAuthMessage('Имя > 2 символов', true);
+            if (password.length < 4) return showAuthMessage('Пароль > 4 символов', true);
+            if (usersDB.some(u => u.email === email)) return showAuthMessage('Эта почта уже занята!', true);
+
+            const hashedPassword = hashStr(password);
+            usersDB.push({ name, email, password: hashedPassword });
+            localStorage.setItem('usersDB', JSON.stringify(usersDB));
+            localStorage.setItem('currentUser', name);
+
+            showAuthMessage(`Спасибо за регистрацию, ${name}!`);
+            document.getElementById('authScreen').classList.remove('show');
+            updateHeader(name);
+
+            setTimeout(() => {
+                location.reload(); 
+            }, 1500);
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = sanitizeInput(document.getElementById('loginEmail').value.trim());
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = usersDB.find(u => u.email === email);
+            if (!user) return showAuthMessage('Пользователь не найден', true);
+
+            if (user.password === hashStr(password)) {
+                localStorage.setItem('currentUser', user.name);
+                showAuthMessage(`С возвращением, ${user.name}!`);
+                document.getElementById('authScreen').classList.remove('show');
+                updateHeader(user.name);
+                
+                setTimeout(() => {
+                    location.reload(); 
+                }, 1000);
+            } else {
+                showAuthMessage('Неверный пароль', true);
+            }
+        }
+
+        function updateHeader(name) {
+            const greeting = document.getElementById('userGreeting');
+            greeting.textContent = `Привет, ${name}!`;
+            greeting.style.display = 'inline-block'; 
+            document.getElementById('logoutBtn').style.display = 'inline-block';
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            location.reload();
+        }
+
+        // --- НАВИГАЦИЯ ---
+        function showScreen(screenName) {
+            isDailyTask = false;
+            isWeeklyTask = false;
+
+            document.getElementById('languagesScreen').classList.add('hidden');
+            document.getElementById('topicsScreen').classList.add('hidden');
+            document.getElementById('lessonScreen').classList.add('hidden');
+
+            if (screenName === 'languages') document.getElementById('languagesScreen').classList.remove('hidden');
+            if (screenName === 'topics') document.getElementById('topicsScreen').classList.remove('hidden');
+            if (screenName === 'lesson') document.getElementById('lessonScreen').classList.remove('hidden');
+            
+            const screen = document.getElementById(screenName === 'languages' ? 'languagesScreen' : (screenName === 'topics' ? 'topicsScreen' : 'lessonScreen'));
+            screen.classList.remove('fade-in');
+            void screen.offsetWidth;
+            screen.classList.add('fade-in');
+        }
+
+        function openCourse(courseId) {
+            currentCourseId = courseId;
+            const course = courses[courseId];
+            document.getElementById('courseTitle').textContent = course.title;
+            
+            const container = document.getElementById('modulesContainer');
+            container.innerHTML = '';
+
+            course.modules.forEach(module => {
+                const moduleDiv = document.createElement('div');
+                moduleDiv.className = 'module-group';
+                
+                let topicsHtml = '';
+                module.topics.forEach(topic => {
+                    const isCompleted = completedTopics[topic.id] ? 'completed' : '';
+                    const badgeClass = topic.type === 'theory' ? 'badge-theory' : 'badge-practice';
+                    const badgeText = topic.type === 'theory' ? 'Theory' : 'Workshop';
+                    const iconHtml = topic.type === 'theory' 
+                        ? '<span class="circle-icon"></span><span class="check-icon">✔</span>' 
+                        : '<span class="circle-icon" style="border-radius:4px;"></span><span class="check-icon">✔</span>';
+
+                    topicsHtml += `
+                        <div class="topic-item ${isCompleted}" onclick="openLesson('${topic.id}')">
+                            <div class="topic-name">
+                                ${iconHtml}
+                                ${topic.name}
+                            </div>
+                            <span class="badge ${badgeClass}">${badgeText}</span>
+                        </div>
+                    `;
+                });
+
+                moduleDiv.innerHTML = `
+                    <div class="module-title">${module.name}</div>
+                    <div class="topic-list">${topicsHtml}</div>
+                `;
+                container.appendChild(moduleDiv);
+            });
+
+            showScreen('topics');
+        }
+
+        function backToTopics() {
+            if (isDailyTask || isWeeklyTask) {
+                showScreen('languages');
+                return;
+            }
+            openCourse(currentCourseId);
+            showScreen('topics');
+        }
+
+        function openLesson(topicId) {
+            currentTopicId = topicId;
+            const course = courses[currentCourseId];
+            
+            let topic = null;
+            course.modules.forEach(m => {
+                const found = m.topics.find(t => t.id === topicId);
+                if (found) topic = found;
+            });
+
+            if (!topic) return;
+
+            document.getElementById('lessonTitle').textContent = topic.name;
+            const badge = document.getElementById('lessonBadge');
+            badge.textContent = topic.type === 'theory' ? 'Theory' : 'Workshop';
+            badge.className = 'badge ' + (topic.type === 'theory' ? 'badge-theory' : 'badge-practice');
+
+            const contentDiv = document.getElementById('lessonContent');
+            
+            if (topic.type === 'theory') {
+                let questionsHtml = '';
+                topic.content.questions.forEach((q, qIndex) => {
+                    questionsHtml += `
+                        <div class="quiz-block">
+                            <p class="quiz-question">${qIndex + 1}. ${q.q}</p>
+                            ${q.options.map((opt, oIndex) => `
+                                <label class="quiz-option">
+                                    <input type="radio" name="quiz_${qIndex}" value="${oIndex}">
+                                    ${escapeHtml(opt)}
+                                </label>
+                            `).join('')}
+                            <div id="result_${qIndex}" style="font-weight:bold; margin-top:10px;"></div>
+                        </div>
+                    `;
+                });
+
+                contentDiv.innerHTML = `
+                    <div class="theory-text">${topic.content.text}</div>
+                    <hr style="margin: 25px 0; border: none; border-top: 2px dashed #e2e8f0;">
+                    <h4 style="margin-bottom: 20px; font-size: 1.2rem; color: #1e3a5f;">Проверка знаний:</h4>
+                    <div id="quizContainer">${questionsHtml}</div>
+                    <button class="btn-gradient" onclick="checkAllAnswers('${topic.id}')">Проверить ответы</button>
+                    <div id="quizSummary" class="result-box"></div>
+                    <button class="btn-gradient next-lesson-btn" id="nextBtn" onclick="goToNextTopic()">Перейти к практике →</button>
+                `;
+            } else {
+                contentDiv.innerHTML = `
+                    <div class="task-desc">
+                        <strong>Задание:</strong> ${topic.content.task}
+                    </div>
+                    <div class="editor-area">
+                        <div class="code-editor">
+                            <label>Ваш код:</label>
+                            <textarea id="codeInput" spellcheck="false">${topic.content.starterCode}</textarea>
+                        </div>
+                        <div class="output-area" id="outputArea">Здесь появится результат...</div>
+                    </div>
+                    <button class="btn-gradient" style="background: linear-gradient(90deg, #38a169, #2f855a);" onclick="checkPractice('${topic.id}')">Проверить код</button>
+                    <button class="btn-gradient next-lesson-btn" id="nextBtn" onclick="goToNextTopic()">Следующая тема →</button>
+                `;
+            }
+
+            showScreen('lesson');
+            document.querySelector('#lessonScreen .back-btn').onclick = backToTopics;
+        }
+
+        // --- ЛОГИКА ЗАДАНИЙ ---
+        function renderTaskScreen(title, badgeText, questions, checkFuncName) {
+            document.getElementById('lessonTitle').textContent = title;
+            const badge = document.getElementById('lessonBadge');
+            badge.textContent = badgeText;
+            badge.className = badgeText === 'Daily' ? 'badge badge-daily' : 'badge badge-weekly';
+
+            const contentDiv = document.getElementById('lessonContent');
+            let questionsHtml = '';
+
+            questions.forEach((q, qIndex) => {
+                questionsHtml += `
+                    <div class="quiz-block">
+                        <p class="quiz-question">${qIndex + 1}. ${q.q}</p>
+                        ${q.options.map((opt, oIndex) => `
+                            <label class="quiz-option">
+                                <input type="radio" name="${badgeText.toLowerCase()}_quiz_${qIndex}" value="${oIndex}">
+                                ${escapeHtml(opt)} 
+                            </label>
+                        `).join('')}
+                        <div id="${badgeText.toLowerCase()}_result_${qIndex}" style="font-weight:bold; margin-top:10px;"></div>
+                    </div>
+                `;
+            });
+
+            const descColor = badgeText === 'Daily' ? '#845ef7' : '#ed8936';
+            const descBg = badgeText === 'Daily' ? '#faf5ff' : '#fffaf0';
+
+            contentDiv.innerHTML = `
+                <div class="task-desc" style="background:${descBg}; border-left-color:${descColor}; color:#4c1d95;">
+                    <strong>${title}:</strong> Ответьте правильно на все вопросы, чтобы выполнить задание.
+                </div>
+                <div id="${badgeText.toLowerCase()}QuizContainer">${questionsHtml}</div>
+                <button class="btn-gradient" onclick="${checkFuncName}()">Завершить задание</button>
+                <div id="${badgeText.toLowerCase()}Summary" class="result-box"></div>
+            `;
+
+            showScreen('lesson');
+            document.querySelector('#lessonScreen .back-btn').onclick = () => { 
+                isDailyTask = false; 
+                isWeeklyTask = false; 
+                showScreen('languages'); 
+            };
+        }
+
+        function startDailyTask() {
+            const today = new Date().toDateString();
+            if (localStorage.getItem('dailyTaskCompletedDate') === today) return; 
+
+            let allQuestions = [];
+            for (const courseKey in courses) {
+                courses[courseKey].modules.forEach(module => {
+                    module.topics.forEach(topic => {
+                        if (topic.type === 'theory') {
+                            topic.content.questions.forEach(q => allQuestions.push(q));
+                        }
+                    });
+                });
+            }
+
+            for (let i = allQuestions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allQuestions[i], allQuestions[j]] = [allQuestions[j], allQuestions[i]];
+            }
+
+            dailyQuestions = allQuestions.slice(0, 3);
+            isDailyTask = true;
+            isWeeklyTask = false;
+            
+            renderTaskScreen('Ежедневное задание', 'Daily', dailyQuestions, 'checkDailyTask');
+        }
+
+        function checkDailyTask() {
+            let success = checkTaskAnswers(dailyQuestions, 'daily_quiz');
+            const summary = document.getElementById('dailySummary');
+            summary.style.display = 'block';
+
+            if (success) {
+                summary.className = 'result-box result-success';
+                summary.textContent = 'Поздравляем! Вы выполнили ежедневное задание.';
+                
+                localStorage.setItem('dailyTaskCompletedDate', new Date().toDateString());
+                
+                const card = document.getElementById('dailyTaskCard');
+                card.classList.add('completed');
+                card.onclick = () => alert('Вы уже выполнили ежедневное задание на сегодня!');
+                document.getElementById('dailyTaskTitle').textContent = 'Задание выполнено!';
+                document.getElementById('dailyTaskDesc').textContent = 'Отличная работа. Ждем вас завтра!';
+
+                summary.innerHTML += '<br><br><button class="btn-gradient" onclick="showScreen(\'languages\')">Вернуться на главную</button>';
+            } else {
+                summary.className = 'result-box result-error';
+                summary.textContent = 'Есть ошибки или не все вопросы отвечены. Попробуйте ещё раз!';
+            }
+        }
+
+        function startWeeklyTask() {
+            const d = new Date();
+            const day = d.getDay() || 7; 
+            d.setDate(d.getDate() - (day - 1)); 
+            const weekKey = d.toDateString(); 
+            
+            if (localStorage.getItem('weeklyTaskCompletedDate') === weekKey) return; 
+
+            let allQuestions = [];
+            for (const courseKey in courses) {
+                courses[courseKey].modules.forEach(module => {
+                    module.topics.forEach(topic => {
+                        if (topic.type === 'theory') {
+                            topic.content.questions.forEach(q => allQuestions.push(q));
+                        }
+                    });
+                });
+            }
+
+            for (let i = allQuestions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allQuestions[i], allQuestions[j]] = [allQuestions[j], allQuestions[i]];
+            }
+
+            weeklyQuestions = allQuestions.slice(0, 5); 
+            isWeeklyTask = true;
+            isDailyTask = false;
+            
+            renderTaskScreen('Еженедельное задание', 'Weekly', weeklyQuestions, 'checkWeeklyTask');
+        }
+
+        function checkWeeklyTask() {
+            let success = checkTaskAnswers(weeklyQuestions, 'weekly_quiz');
+            const summary = document.getElementById('weeklySummary');
+            summary.style.display = 'block';
+
+            if (success) {
+                summary.className = 'result-box result-success';
+                summary.textContent = 'Поздравляем! Вы выполнили еженедельное задание.';
+                
+                const d = new Date();
+                const day = d.getDay() || 7; 
+                d.setDate(d.getDate() - (day - 1)); 
+                localStorage.setItem('weeklyTaskCompletedDate', d.toDateString());
+                
+                const card = document.getElementById('weeklyTaskCard');
+                card.classList.add('completed');
+                card.onclick = () => alert('Вы уже выполнили еженедельное задание!');
+                document.getElementById('weeklyTaskTitle').textContent = 'Задание выполнено!';
+                document.getElementById('weeklyTaskDesc').textContent = 'Вы настоящий молодец!';
+
+                summary.innerHTML += '<br><br><button class="btn-gradient" onclick="showScreen(\'languages\')">Вернуться на главную</button>';
+            } else {
+                summary.className = 'result-box result-error';
+                summary.textContent = 'Есть ошибки или не все вопросы отвечены. Попробуйте ещё раз!';
+            }
+        }
+
+        function checkTaskAnswers(questions, prefix) {
+            let allCorrect = true;
+            let answeredAll = true;
+
+            questions.forEach((q, qIndex) => {
+                const selected = document.querySelector(`input[name="${prefix}_${qIndex}"]:checked`);
+                const resultDiv = document.getElementById(`${prefix.replace('_quiz', '_result')}_${qIndex}`);
+
+                if (!selected) {
+                    answeredAll = false;
+                    resultDiv.innerHTML = '<span style="color:#e53e3e;">Выберите ответ</span>';
+                } else if (parseInt(selected.value) === q.answer) {
+                    resultDiv.innerHTML = '<span style="color:#38a169;">✅ Верно!</span>';
+                } else {
+                    resultDiv.innerHTML = '<span style="color:#e53e3e;">❌ Неверно</span>';
+                    allCorrect = false;
+                }
+            });
+
+            return answeredAll && allCorrect;
+        }
+
+        // --- ПРОВЕРКА ТЕСТОВ И ПРАКТИКИ ---
+        function checkAllAnswers(topicId) {
+            const course = courses[currentCourseId];
+            let topic = null;
+            course.modules.forEach(m => {
+                const found = m.topics.find(t => t.id === topicId);
+                if (found) topic = found;
+            });
+
+            let allCorrect = true;
+            let answeredAll = true;
+
+            topic.content.questions.forEach((q, qIndex) => {
+                const selected = document.querySelector(`input[name="quiz_${qIndex}"]:checked`);
+                const resultDiv = document.getElementById(`result_${qIndex}`);
+
+                if (!selected) {
+                    answeredAll = false;
+                    resultDiv.innerHTML = '<span style="color:#e53e3e;">Выберите ответ</span>';
+                } else if (parseInt(selected.value) === q.answer) {
+                    resultDiv.innerHTML = '<span style="color:#38a169;">✅ Верно!</span>';
+                } else {
+                    resultDiv.innerHTML = '<span style="color:#e53e3e;">❌ Неверно</span>';
+                    allCorrect = false;
+                }
+            });
+
+            const summary = document.getElementById('quizSummary');
+            summary.style.display = 'block';
+
+            if (answeredAll && allCorrect) {
+                summary.className = 'result-box result-success';
+                summary.textContent = 'Отлично! Все ответы верны. Тема пройдена!';
+                markCompleted(topic.id);
+                document.getElementById('nextBtn').style.display = 'block';
+            } else if (!answeredAll) {
+                summary.className = 'result-box result-error';
+                summary.textContent = 'Пожалуйста, ответьте на все вопросы.';
+            } else {
+                summary.className = 'result-box result-error';
+                summary.textContent = 'Есть ошибки. Попробуйте ещё раз.';
+            }
+        }
+
+        function checkPractice(topicId) {
+            const course = courses[currentCourseId];
+            let topic = null;
+            course.modules.forEach(m => {
+                const found = m.topics.find(t => t.id === topicId);
+                if (found) topic = found;
+            });
+
+            const code = document.getElementById('codeInput').value.trim();
+            const outputDiv = document.getElementById('outputArea');
+            
+            if (topic.content.check(code)) {
+                outputDiv.innerHTML = `<span style="color:#68d391; font-weight:bold;">✅ Задание выполнено верно!</span>\n\nОжидаемый вывод:\n<span style="color:#fff;">${topic.content.expectedOutput}</span>`;
+                markCompleted(topic.id);
+                document.getElementById('nextBtn').style.display = 'block';
+            } else {
+                outputDiv.innerHTML = `<span style="color:#fc8181; font-weight:bold;">❌ Ошибка.</span> Результат не совпадает с ожидаемым. Проверьте код.`;
+            }
+        }
+
+        function goToNextTopic() {
+            const course = courses[currentCourseId];
+            let allTopics = [];
+            course.modules.forEach(m => allTopics.push(...m.topics));
+            
+            const currentIndex = allTopics.findIndex(t => t.id === currentTopicId);
+            
+            if (currentIndex !== -1 && currentIndex < allTopics.length - 1) {
+                openLesson(allTopics[currentIndex + 1].id);
+            } else {
+                backToTopics();
+            }
+        }
+
+        function markCompleted(topicId) {
+            completedTopics[topicId] = true;
+            localStorage.setItem('completedTopics', JSON.stringify(completedTopics));
+        }
+    </script>
+</body>
+</html>
