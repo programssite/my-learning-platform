@@ -3,8 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Моя школа программирования</title>
+<title>Школа обучения программированию</title>
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+/* Ловим события установки сразу, пока страница грузится: позже их уже не получить */
+window.__pwa = { evt: null, installed: false, on: null };
+addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); __pwa.evt = e; if (__pwa.on) __pwa.on('prompt'); });
+addEventListener('appinstalled', function () { __pwa.evt = null; __pwa.installed = true; if (__pwa.on) __pwa.on('installed'); });
+</script>
 <meta name="theme-color" content="#6c5ce7">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -258,6 +264,51 @@ header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px
 .course:hover::after,.quest:hover::after{opacity:1}
 .fx-off #fx{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== кнопка «Установить»: Установить → Установка… → Успешно ===== */
+.inst{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border:0;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600;font-size:.88rem;line-height:1;white-space:nowrap;color:#fff;background:var(--grad);box-shadow:0 4px 14px rgba(108,92,231,.32);transition:background .25s,box-shadow .25s,transform .15s,color .25s}
+.inst[hidden]{display:none}
+.inst:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(108,92,231,.45)}
+.inst:active{transform:none}
+.inst:focus-visible{outline:3px solid rgba(108,92,231,.5);outline-offset:2px}
+.inst svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.inst .ib-spin,.inst .ib-ok{display:none}
+.inst .ib-label{display:grid;justify-items:center}
+.inst .ib-label b{grid-area:1/1;font-weight:inherit;visibility:hidden}
+.inst[data-state=idle] [data-s=idle],.inst[data-state=busy] [data-s=busy],.inst[data-state=done] [data-s=done],.inst[data-state=had] [data-s=had]{visibility:visible}
+.inst[data-state=busy]{cursor:progress;background:linear-gradient(135deg,#5b4bd8,#8a47d1)}
+.inst[data-state=busy]::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-100%);animation:ibsweep 1.1s linear infinite}
+.inst[data-state=busy] .ib-dl,.inst[data-state=done] .ib-dl,.inst[data-state=had] .ib-dl{display:none}
+.inst[data-state=busy] .ib-spin{display:block;animation:ibspin .8s linear infinite}
+.inst[data-state=done]{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 4px 14px rgba(34,197,94,.38);animation:ibpop .5s cubic-bezier(.2,1.5,.4,1)}
+.inst[data-state=done]:hover{box-shadow:0 6px 18px rgba(34,197,94,.5)}
+.inst[data-state=done] .ib-ok,.inst[data-state=had] .ib-ok{display:block}
+.inst[data-state=done] .ib-ok path{stroke-dasharray:24;animation:ibdraw .45s .12s ease-out both}
+.inst[data-state=had]{background:var(--card2);color:var(--ok);box-shadow:none;border:1px solid var(--line)}
+.inst[data-state=had]:hover{border-color:var(--ok);box-shadow:none}
+@keyframes ibspin{to{transform:rotate(360deg)}}
+@keyframes ibsweep{to{transform:translateX(100%)}}
+@keyframes ibpop{0%{transform:scale(.88)}100%{transform:scale(1)}}
+@keyframes ibdraw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@media(max-width:560px){.inst{min-width:38px;width:38px;padding:0}.inst .ib-label{display:none}}
+
+/* окно с шагами установки */
+.inst-box{max-width:470px}
+.inst-badge{width:54px;height:54px;border-radius:17px;margin:0 auto 12px;display:grid;place-items:center;background:rgba(108,92,231,.14);color:var(--brand)}
+.inst-badge.ok{background:var(--okbg);color:var(--ok)}
+.inst-badge svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.inst-box h2{font-size:1.25rem;line-height:1.3;margin-bottom:8px}
+.inst-lead{color:var(--muted);text-align:center;font-size:.93rem;margin-bottom:16px}
+.inst-sub{font-weight:700;font-size:.9rem;margin:0 0 10px}
+.inst-steps{list-style:none;display:grid;gap:10px;margin:0 0 18px;counter-reset:st}
+.inst-steps li{counter-increment:st;display:flex;gap:10px;align-items:flex-start;font-size:.92rem;line-height:1.5}
+.inst-steps li::before{content:counter(st);flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--card2);border:1px solid var(--line)}
+.inst-steps li>span{min-width:0}
+.inst-steps code{font-family:'Fira Code',Consolas,monospace;font-size:.84em;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+.inst-steps code[data-copy]{cursor:pointer}
+.inst-steps code[data-copy]:hover{border-color:var(--brand);color:var(--brand)}
+.inst-steps a{color:var(--brand);font-weight:600}
+.inst-note{font-size:.82rem;line-height:1.45;color:var(--muted);text-align:center;margin:10px 0 4px}
+#instUrl{margin-top:0}
 </style>
 </head>
 <body>
@@ -287,15 +338,33 @@ header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px
   </div>
 </div>
 
+<div id="installModal" class="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="instTitle" onclick="if(event.target===this)closeInstallHelp()">
+  <div class="auth-box inst-box">
+    <div class="inst-badge" id="instBadge" aria-hidden="true"></div>
+    <h2 id="instTitle"></h2>
+    <p class="inst-lead" id="instLead"></p>
+    <p class="inst-sub" id="instSub" hidden></p>
+    <ol class="inst-steps" id="instSteps"></ol>
+    <button class="btn btn-soft auth-btn" id="instUrl" onclick="downloadShortcut()" hidden>⬇ Скачать ярлык для рабочего стола</button>
+    <p class="inst-note" id="instNote" hidden></p>
+    <button class="btn btn-main auth-btn" id="instOk" onclick="closeInstallHelp()">Понятно</button>
+  </div>
+</div>
+
 <header>
   <div class="header-in">
-    <div class="logo" onclick="showScreen('languages')"><i>&lt;/&gt;</i><span>Школа программирования</span></div>
+    <div class="logo" onclick="showScreen('languages')"><i>&lt;/&gt;</i><span>CodeMaster</span></div>
     <div class="spacer"></div>
     <button class="pill pillbtn" id="profileBtn" onclick="openProfile('profile')">👤 Гость</button>
     <button class="icon-btn" onclick="openProfile('ach')" title="Достижения" aria-label="Достижения">🏅</button>
     <button class="icon-btn" onclick="openProfile('rating')" title="Рейтинг" aria-label="Рейтинг">🏆</button>
     <button class="icon-btn" id="fxBtn" onclick="toggleFx()" title="Эффект движения за курсором" aria-label="Эффект движения за курсором" style="display:none">✨</button>
-    <button class="ghost-btn" id="installBtn" onclick="installApp()" title="Установить приложение">⬇ Установить</button>
+    <button class="inst" id="installBtn" data-state="idle" onclick="installApp()" title="Установить приложение и создать ярлык на рабочем столе" aria-label="Установить" hidden>
+      <svg class="ib-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+      <svg class="ib-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="34 20"/></svg>
+      <svg class="ib-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      <span class="ib-label"><b data-s="idle">Установить</b><b data-s="busy">Установка…</b><b data-s="done">Успешно</b><b data-s="had">Установлено</b></span>
+    </button>
     <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Тема" aria-label="Сменить тему">🌙</button>
   </div>
 </header>
@@ -2314,22 +2383,268 @@ firstVisit();
 })();
 </script>
 <script>
-/* ===== Установка как приложение (PWA) ===== */
-let deferredInstall = null;
-const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-const instBtn = () => document.getElementById('installBtn');
-if (!isStandalone()) { const b = instBtn(); if (b) b.style.display = 'inline-block'; }
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
-window.addEventListener('appinstalled', () => { deferredInstall = null; const b = instBtn(); if (b) b.style.display = 'none'; try { toast('Приложение установлено — ярлык появился на рабочем столе'); } catch (e) {} });
-async function installApp(){
-  if (deferredInstall) {
-    deferredInstall.prompt();
-    try { const r = await deferredInstall.userChoice; if (r.outcome === 'accepted') instBtn().style.display = 'none'; } catch (e) {}
-    deferredInstall = null; return;
+/* ===== Установка как приложение (PWA): «Установить» → «Установка…» → «Успешно» ===== */
+(function () {
+  const btn = document.getElementById('installBtn');
+  if (!btn) return;
+  const modal = document.getElementById('installModal');
+  const pwa = window.__pwa || (window.__pwa = { evt: null, installed: false, on: null });
+  const KEY = 'shkola.installed';
+  const TXT = { idle: 'Установить', busy: 'Установка…', done: 'Успешно', had: 'Установлено' };
+  const TIP = {
+    idle: 'Установить приложение и создать ярлык на рабочем столе',
+    busy: 'Подтвердите установку в окне браузера',
+    done: 'Приложение установлено. Нажмите, чтобы узнать, где ярлык',
+    had: 'Приложение уже установлено. Нажмите, чтобы узнать, где ярлык'
+  };
+  const say = m => { try { toast(m); } catch (e) {} };
+  const appMQ = matchMedia('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: window-controls-overlay)');
+  const inApp = () => appMQ.matches || navigator.standalone === true;
+  const flag = {
+    get() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } },
+    set(v) { try { if (v) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch (e) {} }
+  };
+  let state = 'idle', acceptedAt = 0, cancelled = false, finishTimer = 0, guardTimer = 0, waiters = [], lastFocus = null;
+
+  function setState(s) {
+    state = s;
+    btn.dataset.state = s;
+    btn.title = TIP[s];
+    btn.setAttribute('aria-label', TXT[s]);
+    btn.setAttribute('aria-busy', s === 'busy' ? 'true' : 'false');
   }
-  if (!/^https?:$/.test(location.protocol)) { toast('Установка работает, когда сайт открыт по адресу https:// (см. инструкцию по публикации)'); return; }
-  toast('Нажмите значок установки в адресной строке или меню ⋮ → «Установить приложение»');
-}
+
+  /* установка завершена → зелёная кнопка «Успешно» */
+  function finish() {
+    clearTimeout(finishTimer);
+    const wait = acceptedAt ? Math.max(0, 900 - (performance.now() - acceptedAt)) : 0;   // «Установка…» успевает показаться
+    finishTimer = setTimeout(() => {
+      if (state === 'done') return;
+      cancelled = false; flag.set(true); setState('done');
+      say('Успешно! Приложение установлено, ярлык на рабочем столе');
+    }, wait);
+  }
+
+  /* события браузера (их ловит маленький скрипт в <head>) */
+  pwa.on = function (kind) {
+    if (kind === 'installed') { flag.set(true); finish(); return; }
+    /* «prompt»: браузер снова готов поставить приложение, значит, сейчас оно не установлено */
+    cancelled = false; flag.set(false);
+    if (state === 'had' || state === 'done') setState('idle');
+    const w = waiters; waiters = []; w.forEach(f => f(pwa.evt));
+  };
+  const waitPrompt = ms => new Promise(res => {
+    const h = e => { clearTimeout(t); res(e); };
+    const t = setTimeout(() => { waiters = waiters.filter(f => f !== h); res(null); }, ms);
+    waiters.push(h);
+  });
+
+  /* ---------- окно с шагами, если браузер не показал свою установку ---------- */
+  const IC = {
+    info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+    down: '<svg viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>',
+    ok: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>'
+  };
+  const again = 'Уже устанавливали раньше? Запустите приложение ярлыком на рабочем столе или из меню «Пуск».';
+  const HELP = {
+    file: {
+      icon: 'info', title: 'Откройте сайт по адресу https://',
+      lead: 'Сейчас сайт открыт как файл с компьютера. Браузеры не разрешают ставить приложения из файла. Это защита, и обойти её нельзя.',
+      sub: 'Что сделать (один раз, бесплатно):',
+      steps: [
+        'Откройте <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> и перетащите на страницу всю папку <b>Shkola-Site</b>. Подробности в файле ПУБЛИКАЦИЯ.txt.',
+        'Откройте полученный адрес вида <code>https://название.netlify.app</code> в Chrome или Edge.',
+        'Нажмите «Установить». Браузер создаст ярлык на рабочем столе.'
+      ]
+    },
+    http: {
+      icon: 'info', title: 'Нужен адрес с https://',
+      lead: 'Браузер ставит приложения только с защищённых адресов, а адрес этого сайта начинается с http://.',
+      sub: 'Что сделать:',
+      steps: [
+        'Опубликуйте сайт там, где есть https. Netlify и Firebase Hosting дают его бесплатно (см. файл ПУБЛИКАЦИЯ.txt).',
+        'Откройте сайт по адресу https:// и нажмите «Установить».'
+      ]
+    },
+    chromium: {
+      icon: 'down', title: 'Установите через меню браузера',
+      lead: 'Браузер не показал окно установки. Так бывает, если страница только что открылась или приложение уже установлено.',
+      leadCancelled: 'Вы закрыли окно установки. Браузер откроет его снова по значку установки в адресной строке.',
+      sub: 'Как установить вручную:',
+      steps: [
+        'Нажмите значок установки справа в адресной строке (экран со стрелкой вниз).',
+        'Если значка нет, откройте меню браузера (три точки) и выберите пункт «Установить …». Иногда он лежит в подменю «Сохранить и поделиться».',
+        'В окне подтвердите установку. Если там есть галочка «Добавить ярлык на рабочий стол», оставьте её.',
+        again
+      ]
+    },
+    edge: {
+      icon: 'down', title: 'Установите через меню Edge',
+      lead: 'Edge не показал окно установки. Так бывает, если страница только что открылась или приложение уже установлено.',
+      leadCancelled: 'Вы закрыли окно установки. Edge откроет его снова по значку в адресной строке.',
+      sub: 'Как установить вручную:',
+      steps: [
+        'Нажмите значок «Приложение доступно» справа в адресной строке.',
+        'Если значка нет, откройте меню «⋯» → «Приложения» → «Установить этот сайт как приложение».',
+        'После установки Edge покажет окно с галочками. Отметьте «Создать ярлык на рабочем столе» и нажмите «Разрешить».',
+        again
+      ]
+    },
+    ios: {
+      icon: 'down', title: 'Добавьте сайт на экран «Домой»',
+      lead: 'На iPhone и iPad сайт добавляется через меню «Поделиться».',
+      sub: 'Как добавить:',
+      steps: [
+        'Нажмите кнопку «Поделиться» (квадрат со стрелкой вверх).',
+        'Выберите «На экран „Домой“».',
+        'Нажмите «Добавить». Значок появится на экране, как у обычного приложения.'
+      ]
+    },
+    safari: {
+      icon: 'down', title: 'Добавьте сайт в Dock',
+      lead: 'Safari на Mac ставит сайты как приложения через меню «Файл».',
+      sub: 'Как добавить:',
+      steps: ['Откройте меню «Файл» → «Добавить в Dock».', 'Нажмите «Добавить». Значок появится в Dock.']
+    },
+    firefox: {
+      icon: 'info', title: 'В Firefox эта кнопка не работает',
+      lead: 'Firefox не даёт сайту запустить установку приложения. Для этого подойдут Chrome, Edge и Яндекс Браузер.',
+      sub: 'Что сделать:',
+      steps: ['Откройте этот сайт в Chrome, Edge или Яндекс Браузере.', 'Нажмите «Установить» и подтвердите установку в окне браузера.']
+    },
+    other: {
+      icon: 'info', title: 'Откройте сайт в Chrome или Edge',
+      lead: 'Установка сайта как приложения работает в Chrome, Edge и Яндекс Браузере.',
+      sub: 'Что сделать:',
+      steps: ['Откройте этот сайт в одном из этих браузеров.', 'Нажмите «Установить» и подтвердите установку в окне браузера.']
+    },
+    done: {
+      icon: 'ok', title: 'Приложение установлено',
+      lead: 'Запускайте «Школу программирования» ярлыком на рабочем столе или из меню «Пуск». Оно открывается в отдельном окне, как обычная программа.',
+      sub: 'Не видите ярлык на рабочем столе?',
+      steps: [
+        'Нажмите «Пуск», найдите «Школа» в списке приложений (в Chrome оно может лежать в папке «Приложения Chrome») и перетащите значок на рабочий стол.',
+        'Ещё способ для Chrome: введите в адресной строке <code data-copy="chrome://apps" tabindex="0" role="button" title="Нажмите, чтобы скопировать">chrome://apps</code>, нажмите на приложение правой кнопкой и выберите «Создать ярлыки».'
+      ]
+    }
+  };
+
+  /* запасной вариант для Windows: файл-ярлык .url, который открывает этот сайт */
+  const isWin = /Windows/.test(navigator.userAgent);
+  const NOTE = 'Запасной вариант: ярлык откроет сайт во вкладке браузера, не в отдельном окне.';
+  const URL_NOTE = {
+    file: 'Ярлык откроет эту копию сайта с вашего компьютера во вкладке браузера. Если переместить папку сайта, ярлык перестанет работать.',
+    http: NOTE, chromium: NOTE, edge: NOTE, firefox: NOTE, other: NOTE
+  };
+  window.downloadShortcut = function () {
+    const addr = location.href.split('#')[0].split('?')[0];
+    const text = '[InternetShortcut]\r\nURL=' + addr + '\r\nIconIndex=0\r\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' }));
+    a.download = 'Школа программирования.url';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    say('Ярлык скачан. Перетащите его из «Загрузок» на рабочий стол');
+  };
+
+  const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/;
+  function helpKind() {
+    const ua = navigator.userAgent, p = location.protocol;
+    if (p === 'file:') return 'file';
+    if (p === 'http:' && !LOCAL.test(location.hostname)) return 'http';
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Firefox\//.test(ua)) return 'firefox';
+    if (/Edg\//.test(ua)) return 'edge';
+    if (/Chrome\/|Chromium\//.test(ua)) return 'chromium';
+    if (/Safari\//.test(ua)) return 'safari';
+    return 'other';
+  }
+
+  window.openInstallHelp = function (kind) {
+    const h = HELP[kind] || HELP.other;
+    lastFocus = document.activeElement;
+    const badge = document.getElementById('instBadge');
+    badge.className = 'inst-badge' + (h.icon === 'ok' ? ' ok' : '');
+    badge.innerHTML = IC[h.icon];
+    document.getElementById('instTitle').textContent = h.title;
+    document.getElementById('instLead').textContent = (cancelled && h.leadCancelled) || h.lead;
+    const sub = document.getElementById('instSub');
+    sub.hidden = !h.sub; sub.textContent = h.sub || '';
+    document.getElementById('instSteps').innerHTML = h.steps.map(s => '<li><span>' + s + '</span></li>').join('');
+    modal.dataset.kind = kind;
+    const note = URL_NOTE[kind], showUrl = !!note && isWin;
+    document.getElementById('instUrl').hidden = !showUrl;
+    const nEl = document.getElementById('instNote'); nEl.hidden = !showUrl; nEl.textContent = showUrl ? note : '';
+    modal.classList.add('show');
+    document.getElementById('instOk').focus();
+  };
+  window.closeInstallHelp = function () {
+    modal.classList.remove('show');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  };
+  document.getElementById('instSteps').addEventListener('click', e => {
+    const c = e.target.closest && e.target.closest('[data-copy]');
+    if (!c) return;
+    const t = c.getAttribute('data-copy');
+    const fail = () => say('Введите в адресной строке: ' + t);
+    try { navigator.clipboard.writeText(t).then(() => say('Скопировано: ' + t), fail); } catch (er) { fail(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('show')) return;
+    if (e.key === 'Escape') { closeInstallHelp(); return; }
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-copy]')) { e.target.click(); return; }
+    if (e.key === 'Tab') {
+      const f = Array.from(modal.querySelectorAll('a[href],button,[tabindex="0"]')).filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1], inside = modal.contains(document.activeElement);
+      if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- клик по кнопке ---------- */
+  window.installApp = async function () {
+    if (state === 'busy') return;
+    if (state === 'done' || state === 'had') { openInstallHelp('done'); return; }
+    let evt = pwa.evt;
+    if (!evt && /^https?:$/.test(location.protocol)) evt = await waitPrompt(1200);   // браузер мог ещё не успеть прислать событие
+    if (!evt) { openInstallHelp(helpKind()); return; }
+    pwa.evt = null;                                     // событие одноразовое
+    setState('busy');
+    clearTimeout(guardTimer);
+    guardTimer = setTimeout(() => { if (state === 'busy' && !acceptedAt) setState('idle'); }, 120000);
+    let accepted = false;
+    try {
+      await evt.prompt();                               // окно установки самого браузера
+      const choice = await evt.userChoice;
+      accepted = !!choice && choice.outcome === 'accepted';
+    } catch (e) {
+      clearTimeout(guardTimer); setState('idle'); openInstallHelp(helpKind()); return;
+    }
+    clearTimeout(guardTimer);
+    if (state === 'done') return;                       // appinstalled успел прийти раньше
+    if (!accepted) {
+      cancelled = true; setState('idle');
+      say('Установка отменена. Нажмите «Установить», когда будете готовы');
+      return;
+    }
+    acceptedAt = performance.now();
+    finishTimer = setTimeout(finish, 4000);             // appinstalled приходит сам; если нет, всё равно считаем установленным
+  };
+
+  /* ---------- начальное состояние ---------- */
+  function init() {
+    if (inApp()) { btn.hidden = true; return; }          // открыто из ярлыка: ставить уже нечего
+    btn.hidden = false;
+    if (pwa.installed) setState('done');
+    else if (!pwa.evt && flag.get()) setState('had');
+    else setState('idle');
+  }
+  const onMode = () => { if (inApp() && (state === 'idle' || state === 'had')) btn.hidden = true; };
+  if (appMQ.addEventListener) appMQ.addEventListener('change', onMode); else if (appMQ.addListener) appMQ.addListener(onMode);
+  init();
+})();
+
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW:', e)));
 }
