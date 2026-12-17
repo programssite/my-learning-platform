@@ -12,13 +12,8 @@ addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); __pwa
 addEventListener('appinstalled', function () { __pwa.evt = null; __pwa.installed = true; if (__pwa.on) __pwa.on('installed'); });
 </script>
 <meta name="theme-color" content="#6c5ce7">
-<meta name="description" content="CodeMaster — интерактивная школа программирования: теория, тесты, задания и практика.">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="CodeMaster">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -183,6 +178,110 @@ header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px
 .sync{font-size:.85rem;font-weight:600;margin-bottom:14px;color:var(--muted)}
 .hint-small{font-size:.8rem;color:var(--muted);margin:-6px 0 14px}
 
+/* Детализированный интерфейс практики */
+.practice-shell{display:grid;gap:18px}
+.practice-hero{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(125deg,rgba(108,92,231,.12),rgba(165,94,234,.08) 58%,rgba(255,122,89,.1));box-shadow:var(--shadow)}
+.practice-kicker{display:flex;align-items:center;gap:8px;color:var(--brand);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.practice-kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(108,92,231,.12)}
+.practice-hero h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin-bottom:4px}
+.practice-hero p{font-size:.87rem;color:var(--muted);max-width:660px}
+.practice-hero-meta{display:flex;gap:8px;flex-wrap:wrap}
+.practice-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--line);background:var(--card);border-radius:11px;font-size:.78rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.practice-layout{display:grid;grid-template-columns:minmax(225px,.72fr) minmax(0,1.75fr);gap:16px;align-items:start}
+.practice-sidebar,.practice-main{min-width:0;display:grid;gap:14px}
+.practice-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.practice-panel-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.practice-step{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:10px;background:rgba(108,92,231,.12);color:var(--brand);font-size:.76rem;font-weight:800}
+.practice-panel-head b{font-size:.94rem}
+.practice-panel-head small{display:block;color:var(--muted);font-size:.73rem;font-weight:500;margin-top:1px}
+.practice-task-text{font-size:.91rem;line-height:1.75;color:var(--text)}
+.practice-task-text code{background:rgba(108,92,231,.12);color:var(--brand);padding:2px 6px;border-radius:5px;font: .9em 'Fira Code',Consolas,monospace}
+.practice-divider{height:1px;background:var(--line);margin:15px 0}
+.practice-list{list-style:none;display:grid;gap:10px}
+.practice-list li{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:.81rem;line-height:1.5}
+.practice-list li:before{content:"✓";display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:6px;background:var(--okbg);color:var(--ok);font-size:.72rem;font-weight:800;margin-top:1px}
+.practice-note{border:1px solid rgba(59,130,246,.2);background:rgba(59,130,246,.07);border-radius:13px;padding:12px 13px;color:var(--muted);font-size:.78rem;line-height:1.55}
+.practice-note b{color:var(--text);display:block;margin-bottom:3px}
+.practice-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.practice-main .practice-panel{padding:0;overflow:hidden}
+.practice-ide-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;border-bottom:1px solid var(--line);background:var(--card2)}
+.practice-ide-title{display:flex;align-items:center;gap:10px;min-width:0}
+.practice-ide-dots{display:flex;gap:4px;flex:none}
+.practice-ide-dots i{width:8px;height:8px;border-radius:50%;background:#ff6b6b}
+.practice-ide-dots i:nth-child(2){background:#ffc857}.practice-ide-dots i:nth-child(3){background:#35c98a}
+.practice-ide-title b{font-size:.84rem}.practice-ide-title small{display:block;color:var(--muted);font-size:.7rem}
+.practice-ide-badges{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.practice-ide-badges span{font-size:.69rem;color:var(--muted);padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.practice-ide-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0}
+.practice-editor-pane,.practice-console-pane{padding:16px;min-width:0}
+.practice-editor-pane{border-right:1px solid var(--line)}
+.practice-pane-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;font-size:.79rem;font-weight:700;color:var(--text)}
+.practice-pane-title small{font-size:.68rem;color:var(--muted);font-weight:500}
+.practice-workbench .editor{height:390px;border-radius:12px}
+.practice-workbench .gutter{font-size:.82rem;line-height:1.7}
+.practice-workbench .ed-wrap pre,.practice-workbench .ed-wrap textarea{font-size:.82rem;line-height:1.7}
+.practice-workbench .draft-note{min-height:20px;font-size:.72rem}
+.practice-output-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--code)}
+.practice-output-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08);color:#c6cbe2;font-size:.7rem;font-weight:700}
+.practice-output-top span:last-child{font-weight:500;color:#858daf}
+.practice-workbench .output{height:340px;border:0;border-radius:0;padding:13px;font-size:.8rem}
+.practice-status{display:flex;gap:11px;align-items:flex-start;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--card2);margin:0 16px 14px}
+.practice-status-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--bg2);color:var(--muted);font-weight:900}
+.practice-status b{display:block;font-size:.82rem;margin-bottom:2px}
+.practice-status p{color:var(--muted);font-size:.74rem;line-height:1.45}
+.practice-status.is-error{border-color:rgba(220,38,38,.3);background:var(--errbg)}
+.practice-status.is-error .practice-status-icon{background:rgba(220,38,38,.12);color:var(--err)}
+.practice-status.is-success{border-color:rgba(22,163,74,.3);background:var(--okbg)}
+.practice-status.is-success .practice-status-icon{background:rgba(22,163,74,.12);color:var(--ok)}
+.practice-diagnostics{margin:0 16px 16px;padding:13px 14px;border:1px solid rgba(220,38,38,.25);border-radius:13px;background:rgba(220,38,38,.055)}
+.practice-diagnostics-title{font-size:.79rem;font-weight:800;color:var(--err);margin-bottom:8px}
+.practice-diagnostics ul{list-style:none;display:grid;gap:7px}
+.practice-diagnostics li{display:flex;gap:8px;color:var(--text);font-size:.76rem;line-height:1.5}
+.practice-diagnostics li:before{content:"!";width:17px;height:17px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--errbg);color:var(--err);font-size:.68rem;font-weight:900;margin-top:1px}
+.practice-run-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid var(--line);background:var(--card2)}
+.practice-run-hint{font-size:.72rem;color:var(--muted)}
+.practice-run-actions{display:flex;gap:9px;flex-wrap:wrap}
+.practice-run-actions .btn{min-width:136px}
+.practice-run-actions .btn-main{background:var(--grad)}
+.practice-preview{padding:0 16px 16px}
+.practice-preview iframe{width:100%;height:180px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.practice-preview-label{font-size:.75rem;font-weight:700;color:var(--muted);margin:0 0 8px}
+.practice-shell .hint-row{margin:0}
+.practice-shell .hint-box{margin:0}
+@media(max-width:900px){.practice-layout{grid-template-columns:1fr}.practice-sidebar{grid-template-columns:1fr 1fr}.practice-sidebar .practice-note{grid-column:1/-1}}
+@media(max-width:680px){.practice-sidebar{grid-template-columns:1fr}.practice-sidebar .practice-note{grid-column:auto}.practice-ide-grid{grid-template-columns:1fr}.practice-editor-pane{border-right:0;border-bottom:1px solid var(--line)}.practice-workbench .editor{height:320px}.practice-workbench .output{height:170px}.practice-hero{padding:18px}.practice-panel{padding:15px}.practice-run-row{align-items:stretch}.practice-run-actions{width:100%}.practice-run-actions .btn{flex:1}.practice-status,.practice-diagnostics{margin-left:12px;margin-right:12px}.practice-run-row{padding:12px}}
+
+/* Увеличенная рабочая область и единый отчёт в консоли */
+@media(min-width:1100px){
+  .practice-layout{grid-template-columns:minmax(210px,.52fr) minmax(0,2.48fr);gap:18px}
+  .practice-ide-grid{grid-template-columns:minmax(0,1.35fr) minmax(330px,.85fr)}
+  .practice-workbench .editor{height:560px}
+  .practice-workbench .output{height:560px}
+}
+@media(min-width:1500px){
+  .practice-layout{grid-template-columns:minmax(230px,.48fr) minmax(0,2.52fr)}
+  .practice-workbench .editor{height:620px}
+  .practice-workbench .output{height:620px}
+}
+@media(max-width:1099px) and (min-width:681px){
+  .practice-workbench .editor{height:460px}
+  .practice-workbench .output{height:440px}
+}
+.console-report-title{font-weight:800;font-size:.95rem;margin-bottom:10px;color:#c6cbe2}
+.console-report-title.is-error{color:#fb7185}
+.console-report-title.is-success{color:#4ade80}
+.console-report-message{color:#c6cbe2;margin-bottom:8px;line-height:1.4;font-size:.86rem}
+.console-report-error{border:1px solid rgba(248,113,113,.3);background:rgba(127,29,29,.18);color:#fecaca;border-radius:8px;padding:7px 9px;margin:6px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;font-size:.82rem}
+.console-report-section{margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.1)}
+.console-report-section>b{display:block;color:#f0d7a8;font-size:.78rem;margin-bottom:5px}
+.console-report-list{padding-left:0;list-style:none;display:grid;gap:4px}
+.console-report-list li{position:relative;padding-left:19px;color:#e3e6f4;line-height:1.35;font-size:.82rem;overflow-wrap:anywhere}
+.console-report-list li:before{content:"!";position:absolute;left:0;top:1px;width:14px;height:14px;display:grid;place-items:center;border-radius:50%;background:rgba(248,113,113,.17);color:#fb7185;font-size:.62rem;font-weight:900}
+.console-report-output{margin:8px 0 0;padding:10px 12px;border-radius:9px;background:rgba(0,0,0,.2);color:#d9f99d;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.console-report-note{margin-top:7px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.05);color:#9da6c9;font-size:.7rem;line-height:1.35}
+.practice-output-top [data-state="error"]{color:#f87171!important}
+.practice-output-top [data-state="success"]{color:#4ade80!important}
+
 /* editor */
 .editor{display:flex;height:280px;background:var(--code);border-radius:14px;border:2px solid transparent;overflow:hidden;transition:border-color .2s}
 .editor:focus-within{border-color:var(--brand)}
@@ -314,47 +413,6 @@ header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px
 .inst-steps a{color:var(--brand);font-weight:600}
 .inst-note{font-size:.82rem;line-height:1.45;color:var(--muted);text-align:center;margin:10px 0 4px}
 #instUrl{margin-top:0}
-
-/* ===== описание сайта, подробные пояснения и отзывы ===== */
-.site-about,.reviews-section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:24px;box-shadow:var(--shadow)}
-.site-about h2,.reviews-section h2{font-size:1.2rem;margin-bottom:8px}
-.site-about p{color:var(--muted);margin:7px 0}
-.site-about .site-date{display:inline-block;margin-top:8px;padding:7px 12px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:.87rem;font-weight:600}
-.review-form{display:grid;gap:12px;margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}
-.review-form label,.comment-form label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px;color:var(--muted)}
-.review-form input,.review-form textarea,.comment-form textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--bg);color:var(--text);font:inherit;outline:none}
-.review-form textarea,.comment-form textarea{min-height:92px;resize:vertical}
-.review-form input:focus,.review-form textarea:focus,.comment-form textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(108,92,231,.12)}
-.star-picker{display:flex;gap:4px;align-items:center}
-.star-picker button{border:0;background:transparent;color:#c5c8d6;font-size:1.7rem;line-height:1;cursor:pointer;padding:2px}
-.star-picker button.active{color:#f5ae32}
-.review-preview-list,.reviews-list{display:grid;gap:12px;margin-top:14px}
-.review-preview,.review-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card2)}
-.review-card{background:var(--card)}
-.review-top{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.review-author{font-weight:700;flex:1;min-width:120px}
-.review-stars{color:#e5a323;letter-spacing:2px;white-space:nowrap}
-.review-date{color:var(--muted);font-size:.78rem}
-.review-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px}
-.review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.review-comments{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
-.review-comments h4{font-size:.9rem;margin-bottom:8px}
-.comment-item{background:var(--card2);border-radius:10px;padding:10px 12px;margin-top:7px}
-.comment-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.82rem;margin-bottom:4px}
-.comment-meta span:last-child{color:var(--muted)}
-.comment-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
-.comment-empty,.reviews-empty{color:var(--muted);font-size:.9rem;padding:10px 0}
-.comment-form{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px dashed var(--brand);border-radius:12px}
-.review-pagination{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 4px}
-.review-pagination span{font-size:.9rem;color:var(--muted);font-weight:600}
-.language-help-toggle{margin-top:20px}
-.language-help{margin-top:12px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}
-.language-help h4{margin:12px 0 6px}
-.language-help p{margin:7px 0;color:var(--text)}
-.language-help .chips{margin-top:8px}
-.task-language{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:7px 12px;border-radius:999px;background:rgba(108,92,231,.1);color:var(--brand);font-weight:700;font-size:.88rem}
-@media(max-width:560px){.site-about,.reviews-section{padding:16px}.review-preview,.review-card{padding:13px}.review-top{gap:6px}}
-
 </style>
 </head>
 <body>
@@ -431,45 +489,15 @@ header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px
     <div class="quests">
       <div class="quest" id="dailyTaskCard" onclick="startDailyTask()">
         <div class="ico">🌟</div>
-        <div><h3 id="dailyTaskTitle">Ежедневное задание</h3><p id="dailyTaskDesc">3 вопроса по одному языку программирования.</p></div>
+        <div><h3 id="dailyTaskTitle">Ежедневное задание</h3><p id="dailyTaskDesc">3 случайных вопроса из теории. Проверьте знания!</p></div>
       </div>
       <div class="quest weekly" id="weeklyTaskCard" onclick="startWeeklyTask()">
         <div class="ico">🏆</div>
-        <div><h3 id="weeklyTaskTitle">Еженедельное задание</h3><p id="weeklyTaskDesc">5 вопросов по одному языку программирования.</p></div>
+        <div><h3 id="weeklyTaskTitle">Еженедельное задание</h3><p id="weeklyTaskDesc">5 вопросов из всех курсов. Проверь себя!</p></div>
       </div>
     </div>
     <div class="section-title">Курсы</div>
     <div class="courses" id="coursesGrid"></div>
-
-    <section class="site-about" aria-labelledby="siteAboutTitle">
-      <h2 id="siteAboutTitle">О сайте CodeMaster</h2>
-      <p>CodeMaster — учебная площадка для тех, кто хочет освоить основы программирования и веб-разработки последовательно, от первых понятий до практических заданий.</p>
-      <p>Здесь можно изучать теорию, отвечать на вопросы после уроков, писать и проверять код в редакторе, выполнять ежедневные и еженедельные задания, отслеживать прогресс, получать достижения и сертификаты.</p>
-      <p>Сайт поможет разобраться с переменными, типами данных, условиями, циклами, функциями, структурами данных, разметкой страниц, компонентами интерфейсов и запросами к базам данных. Материалы подходят для самостоятельного знакомства с темами; регулярная практика поможет закрепить знания.</p>
-      <div class="site-date">Дата создания текущей версии: 17 декабря 2026 года</div>
-    </section>
-
-    <section class="reviews-section" aria-labelledby="homeReviewsTitle">
-      <h2 id="homeReviewsTitle">Отзывы и комментарии</h2>
-      <p style="color:var(--muted)">Поделитесь впечатлениями о занятиях или прочитайте отзывы других учеников.</p>
-      <div id="homeReviewsPreview" class="review-preview-list"></div>
-      <div class="review-actions">
-        <button class="btn btn-soft" type="button" onclick="openReviewsScreen()">Все отзывы и комментарии →</button>
-      </div>
-      <form class="review-form" id="reviewForm" onsubmit="submitReview(event)">
-        <h3>Оставить отзыв</h3>
-        <div><label for="reviewAuthor">Ваше имя</label><input id="reviewAuthor" maxlength="32" placeholder="Например, Анна"></div>
-        <div><label>Ваша оценка</label><div class="star-picker" id="reviewStars" role="group" aria-label="Оценка от 1 до 5">
-          <button type="button" class="active" data-rating="1" aria-label="1 звезда" onclick="setReviewRating(1)">★</button>
-          <button type="button" class="active" data-rating="2" aria-label="2 звезды" onclick="setReviewRating(2)">★</button>
-          <button type="button" class="active" data-rating="3" aria-label="3 звезды" onclick="setReviewRating(3)">★</button>
-          <button type="button" class="active" data-rating="4" aria-label="4 звезды" onclick="setReviewRating(4)">★</button>
-          <button type="button" class="active" data-rating="5" aria-label="5 звёзд" onclick="setReviewRating(5)">★</button>
-        </div></div>
-        <div><label for="reviewText">Текст отзыва</label><textarea id="reviewText" maxlength="1200" required placeholder="Что вам понравилось? Что можно улучшить?"></textarea></div>
-        <button class="btn btn-main" type="submit">Опубликовать отзыв</button>
-      </form>
-    </section>
   </div>
 
   <div id="topicsScreen" class="screen hidden">
@@ -498,16 +526,6 @@ header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px
       <div class="lesson-body" id="lessonContent"></div>
     </div>
   </div>
-
-  <div id="reviewsScreen" class="screen hidden">
-    <button class="back-btn" onclick="showScreen('languages')">← На главную</button>
-    <div class="course-header">
-      <div class="ico">💬</div>
-      <div class="grow"><h2>Отзывы и комментарии</h2><p style="color:var(--muted)">Отзывы учеников и обсуждение под каждым отзывом.</p></div>
-    </div>
-    <div id="reviewsList" class="reviews-list"></div>
-    <div id="reviewsPagination" class="review-pagination"></div>
-  </div>
 </div>
 
 <script>
@@ -533,291 +551,7 @@ function toggleTheme(){ const t = document.documentElement.getAttribute('data-th
 applyTheme(store.get('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 
 /* ================= ДАННЫЕ КУРСОВ ================= */
-const LANGUAGE_BY_TOPIC_PREFIX = { js: 'JavaScript', py: 'Python', html: 'HTML', r: 'React', s: 'SQL', j: 'Java', ts: 'TypeScript', cpp: 'C++', cs: 'C#', php: 'PHP' };
-const TASK_QUESTION_TEXT = {
-  js1t: [
-    'Какое ключевое слово в JavaScript используют для объявления константы, значение которой нельзя переназначить?',
-    'Можно ли присвоить новое значение переменной, объявленной с помощью const в JavaScript?',
-    'Где во время выполнения JavaScript размещает данные, хранящиеся в переменных?'
-  ],
-  js2t: [
-    'Какой тип данных в JavaScript представляет текстовое значение «42», заключённое в кавычки?',
-    'Какой тип данных в JavaScript используется для логических значений true и false?',
-    'Какой тип данных в JavaScript получает число 10, записанное без кавычек?'
-  ],
-  js3t: [
-    'Какой арифметический оператор JavaScript используют для сложения двух чисел?',
-    'Какой оператор JavaScript проверяет строгое равенство значений без преобразования их типов?',
-    'Какой оператор JavaScript возвращает остаток от деления одного числа на другое?'
-  ],
-  js4t: [
-    'Какой блок условной конструкции JavaScript выполняется, когда условие в if ложно?',
-    'Какое ключевое слово используют в JavaScript для начала условной конструкции?',
-    'Что должно быть указано в круглых скобках после if в условной конструкции JavaScript?'
-  ],
-  js5t: [
-    'Какой цикл JavaScript обычно используют, когда количество повторений известно заранее?',
-    'Сколько раз выполнится цикл for в JavaScript, если счётчик начинается с нуля и условие продолжения требует, чтобы он был меньше трёх?',
-    'Какой цикл JavaScript продолжает выполнение, пока заданное условие остаётся истинным?'
-  ],
-  js6t: [
-    'Какое ключевое слово JavaScript используется для объявления именованной функции?',
-    'Какое ключевое слово в JavaScript возвращает результат из функции вызывающему коду?',
-    'Какая последовательность символов используется для обозначения стрелочной функции в JavaScript?'
-  ],
-  js7t: [
-    'Какое свойство массива JavaScript возвращает количество элементов в нём?',
-    'Какой метод массива JavaScript добавляет новый элемент в конец массива?'
-  ],
-  js8t: [
-    'Какой оператор используют в JavaScript, чтобы обратиться к свойству объекта через его имя?',
-    'Может ли свойство объекта JavaScript содержать массив в качестве значения?'
-  ],
-  py1t: [
-    'Нужно ли в Python заранее указывать тип данных при создании переменной?',
-    'Какой из вариантов является правильным способом создать переменную x со значением 5 в Python?',
-    'Учитывает ли Python регистр букв в именах переменных?'
-  ],
-  py2t: [
-    'Какой тип данных Python предназначен для хранения дробных чисел?',
-    'Какой тип данных Python используется для хранения текстовых строк?',
-    'Какой тип данных Python представляет логические значения True и False?'
-  ],
-  py3t: [
-    'Какой метод списка Python добавляет новый элемент в конец списка?',
-    'С какого индекса начинается нумерация элементов списка в Python?'
-  ],
-  py4t: [
-    'Какое ключевое слово Python используют для дополнительной ветви условия, аналогичной else if?',
-    'Обязательны ли в Python отступы для обозначения блоков кода внутри условных конструкций?',
-    'Какой блок условного оператора выполняется, если условие после if истинно?'
-  ],
-  py5t: [
-    'Какой цикл Python используют для последовательного перебора элементов последовательности?',
-    'Какие значения выдаёт range(3) при последовательном переборе в Python?',
-    'Как записывают бесконечный цикл while в Python, если его условие всегда должно оставаться истинным?'
-  ],
-  py6t: [
-    'Какое ключевое слово Python используют для объявления функции?',
-    'Какое ключевое слово возвращает значение из функции в Python?',
-    'Указывают ли параметры функции Python в круглых скобках после её имени?'
-  ],
-  py7t: [
-    'Какой метод словаря Python позволяет получить значение по указанному ключу?',
-    'Могут ли в одном словаре Python одновременно находиться два одинаковых ключа?'
-  ],
-  py8t: [
-    'Какой метод строк Python преобразует все буквы в верхний регистр?',
-    'Какой метод строк Python преобразует все буквы в нижний регистр?',
-    'Какой метод строки Python позволяет заменить одну подстроку другой?'
-  ],
-  j1t: [
-    'Какой метод является точкой входа при запуске стандартного Java-приложения?',
-    'Какое объявление соответствует стандартной сигнатуре метода main в Java?',
-    'Какое расширение используют для файлов с исходным кодом Java?'
-  ],
-  j2t: [
-    'Какой примитивный тип Java используют для хранения целых чисел?',
-    'Какой тип Java обычно применяют для хранения чисел с плавающей точкой двойной точности?',
-    'Какой тип Java предназначен для хранения текстовых строк?'
-  ],
-  j3t: [
-    'Какой оператор Java вычисляет остаток от деления одного числа на другое?',
-    'Какой оператор Java проверяет равенство двух значений?',
-    'Какой оператор Java выполняет логическое И для двух булевых выражений?'
-  ],
-  j4t: [
-    'Какое ключевое слово Java задаёт альтернативную ветвь условного оператора?',
-    'Какое ключевое слово начинает условную конструкцию в Java?',
-    'Какой вариант записи условия соответствует синтаксису Java?'
-  ],
-  j5t: [
-    'Как называется цикл Java, который обычно используют, когда число повторений известно заранее?',
-    'Какой цикл Java повторяет выполнение блока, пока заданное условие остаётся истинным?',
-    'Какой оператор увеличивает значение счётчика i на единицу в Java?'
-  ],
-  j6t: [
-    'Какой синтаксис используют для объявления массива целых чисел в Java?',
-    'Какое свойство массива Java возвращает количество его элементов?',
-    'С какого индекса начинается нумерация элементов массива в Java?'
-  ],
-  j7t: [
-    'Какое ключевое слово Java используют для возврата значения из метода?',
-    'Какой тип результата указывают у метода Java, который не возвращает значение?',
-    'Как правильно вызвать метод с именем myMethod в Java?'
-  ],
-  j8t: [
-    'Какое ключевое слово Java используют для объявления класса?',
-    'Какой оператор Java применяют для создания нового объекта класса?',
-    'Как называется специальный метод класса Java, который вызывается при создании объекта и имеет имя класса?'
-  ],
-  ts1t: [
-    'Какую основную возможность TypeScript добавляет к JavaScript для проверки программы до её выполнения?',
-    'Какой вариант правильно задаёт тип number для переменной x в TypeScript?',
-    'Какое ключевое слово TypeScript используют для обозначения текстового типа данных?'
-  ],
-  ts2t: [
-    'Как записывается тип массива, элементы которого должны быть строками, в TypeScript?',
-    'Что в TypeScript называют кортежем (tuple)?',
-    'Как записывается тип массива, элементы которого должны быть числами, в TypeScript?'
-  ],
-  ts3t: [
-    'Какой тип результата указывают в TypeScript для функции, которая ничего не возвращает?',
-    'Где в объявлении функции TypeScript указывают тип возвращаемого значения?',
-    'Что должен сообщить компилятор TypeScript, если строку передают туда, где ожидается значение типа number?'
-  ],
-  ts4t: [
-    'Какое ключевое слово TypeScript используют для объявления интерфейса, описывающего структуру объекта?',
-    'Можно ли не указывать обязательное свойство объекта, если оно описано в интерфейсе TypeScript как обязательное?',
-    'Какой символ ставят после имени свойства интерфейса TypeScript, чтобы сделать это свойство необязательным?'
-  ],
-  ts5t: [
-    'Какой символ используют в TypeScript для записи объединения нескольких допустимых типов (union type)?',
-    'Какие значения допустимы для переменной TypeScript, если её тип допускает и строки, и числа?',
-    'Какой тип TypeScript отключает обычную проверку типа для значения?'
-  ],
-  ts6t: [
-    'Какой модификатор доступа TypeScript используют, чтобы закрыть поле класса от прямого доступа извне?',
-    'Какой оператор TypeScript используют для создания экземпляра класса?',
-    'Как называется специальный метод TypeScript, который выполняет начальную настройку нового объекта?'
-  ],
-  ts7t: [
-    'Какими скобками в TypeScript обозначают параметр типа при объявлении обобщённой функции или класса?',
-    'Что обозначает буква T в объявлении обобщённого типа TypeScript?',
-    'Для чего используют generics в TypeScript?'
-  ],
-  ts8t: [
-    'Какое ключевое слово TypeScript используют для объявления перечисления именованных констант?',
-    'С какого числового значения по умолчанию начинается нумерация элементов числового enum в TypeScript?',
-    'Какие данные хранит перечисление enum в TypeScript?'
-  ],
-  cpp1t: [
-    'Какая функция является точкой входа при запуске программы на C++?',
-    'Какую стандартную библиотеку C++ подключают для использования потока std::cout?',
-    'Какой оператор C++ направляет данные в поток вывода std::cout?'
-  ],
-  cpp2t: [
-    'Какой тип C++ используют для хранения чисел с плавающей точкой двойной точности?',
-    'Какой тип C++ предназначен для хранения логических значений true и false?',
-    'Какой тип C++ используют для хранения целых чисел?'
-  ],
-  cpp3t: [
-    'Какое ключевое слово C++ задаёт альтернативную ветвь условной конструкции?',
-    'В каких скобках C++ записывают условие после ключевого слова if?',
-    'Какой оператор C++ проверяет равенство двух значений?'
-  ],
-  cpp4t: [
-    'Какой цикл C++ обычно используют для повторения команд с помощью счётчика?',
-    'Что происходит со значением переменной i при выполнении выражения i++ в C++?',
-    'Какой цикл C++ выполняется до тех пор, пока заданное условие остаётся истинным?'
-  ],
-  cpp5t: [
-    'Какой тип результата указывают у функции C++, которая не возвращает значение?',
-    'Какое ключевое слово C++ используют для возврата значения из функции?'
-  ],
-  cpp6t: [
-    'С какого индекса начинается нумерация элементов массива в C++?',
-    'Должны ли элементы обычного массива C++ иметь один и тот же тип данных?',
-    'Какой вариант объявления создаёт массив nums из трёх целых чисел в C++?'
-  ],
-  cpp7t: [
-    'Какой оператор C++ используют, чтобы получить адрес переменной?',
-    'Что хранится в переменной-указателе языка C++?',
-    'Какое выражение позволяет получить значение переменной, на которую указывает указатель p?'
-  ],
-  cpp8t: [
-    'Какое ключевое слово C++ используют для объявления класса?',
-    'Какой модификатор доступа C++ открывает доступ к членам класса?',
-    'Какими символами заканчивается определение класса в C++?'
-  ],
-  cs1t: [
-    'Какой метод C# выводит текст в консоль и автоматически переводит курсор на новую строку?',
-    'В каком пространстве имён C# находится класс Console?',
-    'Как называется стандартный метод точки входа консольного приложения C#?'
-  ],
-  cs2t: [
-    'Какое ключевое слово C# позволяет компилятору самостоятельно определить тип локальной переменной?',
-    'Какой тип C# предназначен для хранения текстовых строк?',
-    'Какой тип C# используют для хранения чисел с плавающей точкой двойной точности?'
-  ],
-  cs3t: [
-    'Какая конструкция C# используется для проверки следующего условия после блока if?',
-    'Какой оператор C# выполняет логическое И для двух выражений?',
-    'Какой оператор C# проверяет, что два значения не равны?'
-  ],
-  cs4t: [
-    'Какой цикл C# предназначен для последовательного перебора элементов коллекции?',
-    'Какой цикл C# обычно используют, когда количество повторений задаётся счётчиком?',
-    'Какую команду C# используют для немедленного выхода из цикла?'
-  ],
-  cs5t: [
-    'Какой тип результата указывают у метода C#, который не возвращает значение?',
-    'Какое ключевое слово C# используют для возврата значения из метода?',
-    'Что означает модификатор static для метода C#?'
-  ],
-  cs6t: [
-    'Какой метод класса List<T> в C# добавляет новый элемент в список?',
-    'Какое свойство коллекции List<T> в C# возвращает количество элементов?',
-    'В каком пространстве имён .NET находится обобщённый класс List<T>?'
-  ],
-  cs7t: [
-    'Какая конструкция C# объявляет свойство класса с методами чтения get и записи set?',
-    'Какой оператор C# используют для создания нового экземпляра класса?',
-    'Какой модификатор доступа C# делает член класса доступным из других классов?'
-  ],
-  cs8t: [
-    'Какой метод строки C# преобразует все буквы в верхний регистр?',
-    'Какое свойство строки C# возвращает количество символов?',
-    'Как называется способ вставки значений переменных непосредственно в строку C#?'
-  ],
-  php1t: [
-    'Какой открывающий тег используют, чтобы начать блок PHP-кода?',
-    'Какую языковую конструкцию PHP используют для вывода текста на экран?',
-    'Каким символом обычно завершают инструкцию PHP?'
-  ],
-  php2t: [
-    'Какой символ обязательно ставят перед именем переменной в PHP?',
-    'Как называется система типов PHP, при которой тип переменной определяется по присвоенному значению?',
-    'Различает ли PHP регистр букв в именах переменных?'
-  ],
-  php3t: [
-    'Какое ключевое слово PHP используют для дополнительной ветви условного оператора после if?',
-    'Какой оператор PHP проверяет строгое равенство значений с учётом их типов?',
-    'Какой оператор PHP выполняет логическое ИЛИ?'
-  ],
-  php4t: [
-    'Какой цикл PHP используют для последовательного перебора элементов массива?',
-    'Какой цикл PHP повторяет команды, пока заданное условие остаётся истинным?',
-    'Какой оператор PHP увеличивает значение переменной-счётчика $i на единицу?'
-  ],
-  php5t: [
-    'Какое ключевое слово PHP используют для объявления функции?',
-    'Какое ключевое слово PHP возвращает значение из функции?',
-    'Какой символ ставят перед именами параметров функции PHP?'
-  ],
-  php6t: [
-    'Какой синтаксис PHP добавляет новый элемент в конец индексированного массива?',
-    'Какую встроенную функцию PHP используют для получения количества элементов массива?',
-    'С какого индекса начинается нумерация элементов обычного индексированного массива PHP?'
-  ],
-  php7t: [
-    'Какой оператор PHP используют между ключом и значением при создании ассоциативного массива?',
-    'Могут ли два одинаковых ключа одновременно храниться в одном ассоциативном массиве PHP?',
-    'Какое выражение PHP позволяет получить значение ассоциативного массива по ключу name?'
-  ],
-  php8t: [
-    'Какой оператор PHP используют для объединения двух строк?',
-    'Какую встроенную функцию PHP используют для получения длины строки в байтах?',
-    'Какую функцию PHP используют для преобразования букв строки в верхний регистр?'
-  ]
-};
-function detailedTheoryQuestion(id, theoryText, question) {
-  const prefix = Object.keys(LANGUAGE_BY_TOPIC_PREFIX).sort((a, b) => b.length - a.length).find(k => id.startsWith(k));
-  const language = LANGUAGE_BY_TOPIC_PREFIX[prefix] || 'изучаемой технологии';
-  const explanation = String(theoryText).replace(/<\/?code>/gi, '').replace(/<br\s*\/?>/gi, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim();
-  return `В курсе ${language} изучается следующее правило: ${explanation} Учитывая это объяснение и приведённый в уроке пример, ответьте на вопрос: «${question}». Выберите вариант, который полностью соответствует синтаксису и поведению ${language}.`;
-}
-const T = (id, text, qs) => ({ id, name: "Теория", type: "theory", content: { text, questions: qs.map(([q, options, answer], i) => ({ q: detailedTheoryQuestion(id, text, q), taskQ: (TASK_QUESTION_TEXT[id] || [])[i] || q, options, answer })) } });
+const T = (id, text, qs) => ({ id, name: "Теория", type: "theory", content: { text, questions: qs.map(([q, options, answer]) => ({ q, options, answer })) } });
 const P = (id, task, starterCode, expectedOutput, hint, check) => ({ id, name: "Практика", type: "practice", content: { task, starterCode, expectedOutput, hint, check } });
 const M = (name, t, p) => ({ name, topics: [t, p] });
 const U = s => s.toUpperCase();
@@ -1106,14 +840,13 @@ Object.assign(meta, {
 Object.assign(courseNames, { ts:'TypeScript', cpp:'C++', csharp:'C#', php:'PHP' });
 
 /* Индексы (строятся один раз) */
-const topicIndex = {}, courseTopics = {}, courseTheoryQuestions = {};
+const topicIndex = {}, courseTopics = {}, allTheoryQuestions = [];
 for (const cid in courses) {
   courseTopics[cid] = [];
-  courseTheoryQuestions[cid] = [];
   courses[cid].modules.forEach(m => m.topics.forEach(t => {
     topicIndex[t.id] = { topic: t, courseId: cid };
     courseTopics[cid].push(t);
-    if (t.type === 'theory') t.content.questions.forEach(q => courseTheoryQuestions[cid].push(q));
+    if (t.type === 'theory') t.content.questions.forEach(q => allTheoryQuestions.push(q));
   }));
 }
 
@@ -1915,15 +1648,6 @@ let flags = store.get('flags', {});
 let hintsUsedToday = 0;
 const delKey = k => { try { localStorage.removeItem(k); } catch (e) {} };
 const dateISO = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-let taskCourseId = null;
-const REVIEW_STORAGE_KEY = 'codemasterReviews';
-const REVIEW_PAGE_SIZE = 3;
-let siteReviews = store.get(REVIEW_STORAGE_KEY, []);
-if (!Array.isArray(siteReviews)) siteReviews = [];
-siteReviews = siteReviews.filter(r => r && typeof r === 'object' && r.id && typeof r.text === 'string').map(r => Object.assign({ comments:[] }, r, { comments:Array.isArray(r.comments) ? r.comments : [] }));
-let reviewPage = 1, selectedReviewForComment = null, newReviewRating = 5;
-const makeLocalId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('review-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9));
-function saveLocalReviews() { store.set(REVIEW_STORAGE_KEY, siteReviews); }
 
 function loadHints(){
   if (localStorage.getItem('hintDate') !== todayKey()) {
@@ -1996,10 +1720,9 @@ function checkCourseComplete(cid){
 /* ================= НАВИГАЦИЯ ================= */
 function showScreen(name){
   taskMode = null;
-  ['languages', 'topics', 'lesson', 'reviews'].forEach(s => $(s + 'Screen').classList.toggle('hidden', s !== name));
+  ['languages', 'topics', 'lesson'].forEach(s => $(s + 'Screen').classList.toggle('hidden', s !== name));
   const el = $(name + 'Screen'); el.classList.remove('screen'); void el.offsetWidth; el.classList.add('screen');
   if (name === 'languages') renderHome();
-  if (name === 'reviews') renderReviews();
   window.scrollTo({ top: 0 });
 }
 
@@ -2027,9 +1750,6 @@ function renderHome(){
   $('statStreak').textContent = streak.count;
   $('statHints').textContent = Math.max(0, HINT_LIMIT - hintsUsedToday);
   refreshQuestCards();
-  renderHomeReviews();
-  if ($('reviewAuthor')) $('reviewAuthor').value = profile && profile.name ? profile.name : '';
-  setReviewRating(newReviewRating);
 }
 
 function refreshQuestCards(){
@@ -2097,7 +1817,7 @@ $('lessonBack').onclick = backToTopics;
 function quizHtml(questions, prefix){
   return questions.map((q, qi) => `
     <div class="quiz-block">
-      <p class="quiz-question">${qi + 1}. ${escapeHtml((prefix === 'daily' || prefix === 'weekly') ? (q.taskQ || q.q) : q.q)}</p>
+      <p class="quiz-question">${qi + 1}. ${escapeHtml(q.q)}</p>
       <div class="opts">${q.options.map((o, oi) => `
         <label class="opt"><input type="radio" name="${prefix}_${qi}" value="${oi}"><span class="letter">${String.fromCharCode(65 + oi)}</span><span>${escapeHtml(o)}</span></label>`).join('')}
       </div>
@@ -2237,6 +1957,7 @@ function initEditor(topic, cid){
   };
   ta.addEventListener('input', () => {
     render();
+    resetPracticeFeedback();
     clearTimeout(saveT);
     saveT = setTimeout(() => {
       if (ta.value === starter) { delKey('draft_' + topic.id); note.textContent = ''; }
@@ -2261,21 +1982,6 @@ function setLessonHeader(title, sub, badgeText, badgeClass, pct){
   $('lessonBar').style.width = pct + '%';
 }
 
-function languageHelpHtml(courseId){
-  const info = INTRO[courseId];
-  const modules = courses[courseId].modules.map(m => m.name.replace(/^Модуль \d+: /, ''));
-  if (!info) return `<h4>О курсе ${escapeHtml(courses[courseId].title)}</h4><p>В этом курсе последовательно разбираются темы: ${modules.map(escapeHtml).join(', ')}. Возвращайтесь к примерам и выполняйте практические задания после чтения теории.</p>`;
-  return `<h4>Что это за язык или технология?</h4><p>${escapeHtml(info.tagline)}</p>${info.about.map(p => `<p>${escapeHtml(p)}</p>`).join('')}<h4>Где применяется</h4><div class="chips">${info.uses.map(u => `<span>${escapeHtml(u)}</span>`).join('')}</div><h4>Что вы изучите в этом курсе</h4><p>Материал разделён на темы: ${modules.map(escapeHtml).join(', ')}. Сначала разберитесь с объяснением и примером, затем ответьте на вопросы и выполните практическую часть.</p><h4>Пример кода</h4>${codeBlock(info.hello, courseId)}`;
-}
-function toggleLanguageHelp(courseId){
-  const panel = $('languageHelp-' + courseId), button = $('languageHelpBtn-' + courseId);
-  if (!panel || !button) return;
-  const opening = panel.classList.contains('hidden');
-  panel.classList.toggle('hidden', !opening);
-  button.setAttribute('aria-expanded', String(opening));
-  button.textContent = opening ? 'Скрыть подробное объяснение' : 'Не понимаете? Подробнее';
-}
-
 function openLesson(topicId){
   const entry = topicIndex[topicId]; if (!entry) return;
   const { topic, courseId } = entry; currentCourseId = courseId; currentTopicId = topicId; taskMode = null;
@@ -2295,42 +2001,85 @@ function openLesson(topicId){
         <div class="theory-text">${topic.content.text}</div>
         ${ex ? `<div class="lec-h">Пример</div>${codeBlock(ex.example, courseId)}
         <div class="lec-h">Главное</div><ul class="points">${ex.points.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
-        <button class="btn btn-soft language-help-toggle" id="languageHelpBtn-${courseId}" type="button" aria-expanded="false" onclick="toggleLanguageHelp('${courseId}')">Не понимаете? Подробнее</button>
-        <div class="language-help hidden" id="languageHelp-${courseId}">${languageHelpHtml(courseId)}</div>
       </article>
       <section class="quiz-card" id="quizCard"></section>${nav}`;
     startQuiz(topic.id);
   } else {
     const left = Math.max(0, HINT_LIMIT - hintsUsedToday), isHtml = courseId === 'html';
     $('lessonContent').innerHTML = `
-      <div class="task-desc"><strong>Задание:</strong> ${topic.content.task}</div>
-      <div class="hint-row">
-        <button class="btn btn-blue" id="hintBtn" onclick="showHint('${topic.id}')" ${left <= 0 ? 'disabled' : ''}>💡 Подсказка (осталось: ${left})</button>
-        <button class="btn btn-soft" onclick="showSolution('${topic.id}')">Показать ответ</button>
-      </div>
-      <div class="hint-box" id="hintBox"></div>
-      <div class="editor-area">
-        <div>
-          <div class="pane-label"><span>Ваш код</span><span>Tab — отступ · Ctrl+Enter — проверить</span></div>
-          <div class="editor">
-            <div class="gutter" id="gutter" aria-hidden="true"></div>
-            <div class="ed-wrap">
-              <pre id="hl" aria-hidden="true"></pre>
-              <textarea id="codeInput" class="code-ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Редактор кода"></textarea>
-            </div>
+      <section class="practice-shell">
+        <div class="practice-hero">
+          <div>
+            <div class="practice-kicker">Практическая работа · ${escapeHtml(courses[courseId].title)}</div>
+            <h2>Выполните задание самостоятельно</h2>
+            <p>Напишите решение в редакторе, запустите проверку и изучите отчёт. При ошибке сайт объяснит, что нужно исправить, но не покажет готовый ответ.</p>
           </div>
-          <div class="draft-note" id="draftNote"></div>
+          <div class="practice-hero-meta">
+            <span class="practice-chip">⌨️ Редактор кода</span>
+            <span class="practice-chip">✓ Проверка требований</span>
+          </div>
         </div>
-        <div>
-          <div class="pane-label"><span>Результат</span><span id="runLabel"></span></div>
-          <div class="output ${isHtml ? 'short' : ''}" id="outputArea"><span class="out-dim">Нажмите «Проверить код», чтобы увидеть результат…</span></div>
-          ${isHtml ? '<div class="pane-label" style="margin-top:10px"><span>Предпросмотр страницы</span></div><iframe class="preview" id="previewFrame" sandbox title="Предпросмотр"></iframe>' : ''}
+        <div class="practice-layout">
+          <aside class="practice-sidebar">
+            <section class="practice-panel">
+              <div class="practice-panel-head"><span class="practice-step">01</span><div><b>Условие задания</b><small>Что необходимо сделать</small></div></div>
+              <div class="practice-task-text">${topic.content.task}</div>
+              <div class="practice-divider"></div>
+              <div class="practice-panel-head"><span class="practice-step">02</span><div><b>Перед отправкой</b><small>Проверьте своё решение</small></div></div>
+              <ul class="practice-list">
+                <li>Выполнены все части задания, а не только первая.</li>
+                <li>Имена переменных, функций и классов соответствуют условию.</li>
+                <li>Добавлены необходимые вычисления, условия или циклы.</li>
+                <li>Результат выводится требуемым способом, если это указано в задании.</li>
+              </ul>
+            </section>
+            <section class="practice-panel">
+              <div class="practice-panel-head"><span class="practice-step">03</span><div><b>Поддержка</b><small>Направление для самостоятельного решения</small></div></div>
+              <div class="hint-row">
+                <button class="btn btn-blue" id="hintBtn" onclick="showHint('${topic.id}')" ${left <= 0 ? 'disabled' : ''}>💡 Подсказка (${left})</button>
+              </div>
+              <div class="hint-box" id="hintBox"></div>
+            </section>
+            <div class="practice-note"><b>Как работает проверка</b>${courses[courseId].runnable ? 'JavaScript запускается в изолированной среде. Сайт проверяет ошибки выполнения, обязательные элементы решения и фактический вывод.' : isHtml ? 'Проверяются обязательные элементы HTML, а результат можно увидеть в безопасном предпросмотре.' : 'Для этого языка пока доступна проверка структуры решения по критериям задания. Полноценный запуск кода в браузере не подключён.'}</div>
+          </aside>
+          <main class="practice-main">
+            <section class="practice-panel practice-workbench">
+              <div class="practice-ide-head">
+                <div class="practice-ide-title"><span class="practice-ide-dots"><i></i><i></i><i></i></span><div><b>Рабочая область</b><small>Редактор и результат проверки</small></div></div>
+                <div class="practice-ide-badges"><span>${escapeHtml(courses[courseId].title)}</span><span>Автосохранение</span></div>
+              </div>
+              <div class="practice-ide-grid">
+                <div class="practice-editor-pane">
+                  <div class="practice-pane-title"><span>Ваш код</span><small>Tab — отступ · Ctrl + Enter — проверить</small></div>
+                  <div class="editor">
+                    <div class="gutter" id="gutter" aria-hidden="true"></div>
+                    <div class="ed-wrap">
+                      <pre id="hl" aria-hidden="true"></pre>
+                      <textarea id="codeInput" class="code-ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Редактор кода"></textarea>
+                    </div>
+                  </div>
+                  <div class="draft-note" id="draftNote"></div>
+                </div>
+                <div class="practice-console-pane">
+                  <div class="practice-pane-title"><span>Результат</span><small id="runLabel">${courses[courseId].runnable ? 'Запуск JavaScript' : isHtml ? 'Проверка HTML' : 'Статическая проверка'}</small></div>
+                  <div class="practice-output-wrap">
+                    <div class="practice-output-top"><span>▣ Консоль / отчёт</span><span id="consoleState" data-state="idle">Ожидание проверки</span></div>
+                    <div class="output" id="outputArea"><span class="out-dim">Здесь появятся результат проверки, обнаруженные ошибки и список того, что нужно исправить. Правильный ответ не раскрывается.</span></div>
+                  </div>
+                </div>
+              </div>
+              ${isHtml ? '<div class="practice-preview"><div class="practice-preview-label">Предпросмотр вашей HTML-страницы</div><iframe id="previewFrame" sandbox title="Предпросмотр страницы"></iframe></div>' : ''}
+              <div class="practice-run-row">
+                <span class="practice-run-hint">Черновик сохраняется автоматически в этом браузере.</span>
+                <div class="practice-run-actions">
+                  <button class="btn btn-main" onclick="checkPractice('${topic.id}')">▶ Проверить решение</button>
+                  <button class="btn btn-soft" onclick="resetCode('${topic.id}')">↺ Сбросить код</button>
+                </div>
+              </div>
+            </section>
+          </main>
         </div>
-      </div>
-      <div class="actions">
-        <button class="btn btn-ok" onclick="checkPractice('${topic.id}')">▶ Проверить код</button>
-        <button class="btn btn-soft" onclick="resetCode('${topic.id}')">↺ Сбросить</button>
-      </div>${nav}`;
+      </section>${nav}`;
     initEditor(topic, courseId);
   }
   if (completedTopics[topicId]) { const nb = $('nextBtn'); if (nb) nb.style.display = 'block'; }
@@ -2391,10 +2140,6 @@ function showHint(topicId){
   const btn = $('hintBtn'); const left = HINT_LIMIT - hintsUsedToday;
   btn.textContent = `💡 Подсказка (осталось: ${left})`; if (left <= 0) btn.disabled = true;
 }
-function showSolution(topicId){
-  const box = $('hintBox'); box.style.display = 'block';
-  box.innerHTML = '<strong>Ожидаемый результат:</strong><pre style="margin-top:6px;white-space:pre-wrap;font-family:inherit">' + escapeHtml(topicIndex[topicId].topic.content.expectedOutput) + '</pre>';
-}
 function resetCode(topicId){
   const ta = $('codeInput'); ta.value = topicIndex[topicId].topic.content.starterCode;
   ta.dispatchEvent(new Event('input')); ta.focus();
@@ -2416,28 +2161,186 @@ try{new Function('console',e.data)(c);postMessage({out:logs.join('\\n')})}catch(
   });
 }
 
+function setPracticeStatus(type, title, description){
+  // Статус проверки отображается только в заголовке консоли, без отдельного блока.
+  const state = $('consoleState');
+  if (!state) return;
+  state.textContent = type === 'success' ? 'Успешно' : type === 'error' ? 'Обнаружена ошибка' : (title || 'Проверка…');
+  state.dataset.state = type || 'idle';
+}
+function showPracticeDiagnostics(items){
+  // Замечания выводятся вместе с ошибкой непосредственно в консоли/отчёте.
+  window.practiceDiagnostics = Array.isArray(items) ? items : [];
+}
+function renderPracticeConsoleReport({type='info', title='', message='', error='', issues=[], output=null, note=''}){
+  const out = $('outputArea'); if (!out) return;
+  const isError = type === 'error', isSuccess = type === 'success';
+  let html = `<div class="console-report-title ${isError ? 'is-error' : isSuccess ? 'is-success' : ''}">${isError ? '✕' : isSuccess ? '✓' : '›'} ${escapeHtml(title)}</div>`;
+  if (message) html += `<div class="console-report-message">${escapeHtml(message)}</div>`;
+  if (error) html += `<div class="console-report-error"><b>Ошибка:</b> ${escapeHtml(error)}</div>`;
+  if (issues && issues.length){
+    // В отчёте оставляем только самые важные 1–2 короткие рекомендации.
+    html += `<div class="console-report-section"><b>${isError ? 'Что исправить' : 'Отчёт'}</b><ul class="console-report-list">${issues.slice(0,2).map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`;
+  }
+  if (output !== null && output !== undefined && output !== ''){
+    html += `<div class="console-report-section"><b>Вывод вашей программы</b><pre class="console-report-output">${escapeHtml(output)}</pre></div>`;
+  }
+  if (note) html += `<div class="console-report-note">${escapeHtml(note)}</div>`;
+  out.innerHTML = html;
+}
+function explainMissingRequirement(token, courseId){
+  const labels = {
+    'console.log':'Добавьте вывод через console.log().',
+    'Console.WriteLine':'Добавьте вывод через Console.WriteLine().',
+    'print':'Добавьте команду print().',
+    'cout':'Проверьте вывод через std::cout.',
+    'echo':'Добавьте вывод через echo.',
+    'return':'Добавьте возврат результата.',
+    'function':'Проверьте объявление функции.',
+    'def':'Проверьте объявление функции.',
+    'if':'Добавьте условие if.',
+    'else':'Добавьте ветку else.',
+    'for':'Проверьте цикл for.',
+    'while':'Проверьте цикл while.',
+    'class':'Проверьте объявление класса.',
+    'interface':'Добавьте interface.',
+    'enum':'Проверьте объявление enum.',
+    'const':'Проверьте объявление const.',
+    'let':'Проверьте объявление let.',
+    'var':'Проверьте объявление var.',
+    'new':'Проверьте создание объекта.',
+    'main':'Проверьте функцию main.',
+    '#include':'Проверьте подключение библиотеки.',
+    'public':'Проверьте модификатор public.',
+    'length':'Проверьте свойство length.',
+    'Length':'Проверьте свойство Length.',
+    'Count':'Проверьте свойство Count.',
+    'count':'Проверьте функцию count().',
+    'ToUpper':'Проверьте вызов ToUpper().',
+    'strtoupper':'Проверьте вызов strtoupper().',
+    'range':'Проверьте использование range().',
+    'constructor':'Проверьте конструктор.',
+    '=>':'Проверьте оператор =>.'
+  };
+  if (labels[token]) return labels[token];
+  if (/^[A-Za-z_$][\w$]*$/.test(token)) return 'Не найден обязательный элемент: «' + token + '». Проверьте его имя.';
+  if (/^\d+$/.test(token)) return 'Проверьте числовое значение.';
+  return 'Проверьте нужное условие и формат записи.';
+}
+function conciseRuntimeError(runErr){
+  const msg = String(runErr || '');
+  if (/SyntaxError/i.test(msg)) return 'Синтаксис: проверьте скобки, кавычки и знаки.';
+  if (/ReferenceError/i.test(msg)) return 'Не найдена переменная или функция. Проверьте её имя.';
+  if (/TypeError/i.test(msg)) return 'Неверный тип данных или вызов метода.';
+  if (/слишком долго|timeout/i.test(msg)) return 'Программа не завершилась. Проверьте условие цикла.';
+  return 'Ошибка выполнения. Проверьте код и имена элементов.';
+}
+
+function collectPracticeDiagnostics(topic, code, courseId, runErr, actualOutput){
+  const issues = [];
+  if (runErr) {
+    const msg = String(runErr);
+    if (/SyntaxError/i.test(msg)) issues.push('Проверьте скобки, кавычки и знаки.');
+    else if (/ReferenceError/i.test(msg)) issues.push('Не найдена переменная или функция. Проверьте её имя.');
+    else if (/TypeError/i.test(msg)) issues.push('Проверьте тип данных и вызов метода.');
+    else if (/слишком долго|timeout/i.test(msg)) issues.push('Программа не завершилась вовремя. Проверьте условие остановки цикла и рекурсивных вызовов.');
+    else issues.push('Программа остановилась с ошибкой. Проверьте код.');
+  }
+  const checkerSource = String(topic.content.check || '');
+  const missing = [];
+  const includeRe = /\.includes\(\s*(["'])(.*?)\1\s*\)/g;
+  let m;
+  while ((m = includeRe.exec(checkerSource))) {
+    const token = m[2].replace(/\\(["'\\])/g, '$1');
+    if (token && !code.includes(token) && !missing.includes(token)) missing.push(token);
+  }
+  missing.forEach(token => issues.push(explainMissingRequirement(token, courseId)));
+
+  // Checker functions also contain a few explicit format/type regular expressions.
+  const regexRe = /\/((?:\\.|[^\/\\])+)\/([dgimsuvy]*)\.test\(c\)/g;
+  let regexChecks = 0, regexFailed = 0;
+  while ((m = regexRe.exec(checkerSource))) {
+    try { regexChecks++; if (!(new RegExp(m[1], m[2])).test(code)) regexFailed++; } catch(e) {}
+  }
+  if (regexFailed) issues.push('Проверьте формат записи и синтаксис.');
+
+  if (courseId === 'js' && !runErr && actualOutput !== null) {
+    const normalize = value => String(value ?? '').replace(/\r\n/g, '\n').split('\n').map(x => x.trimEnd()).join('\n').trim();
+    const expected = normalize(topic.content.expectedOutput);
+    const actual = normalize(actualOutput);
+    if (actual !== expected) issues.push(actual ? 'Результат не совпадает с заданием.' : 'Нет вывода в консоль.');
+  }
+  if (!issues.length) issues.push('Проверьте все требования задания.');
+  return [...new Set(issues)];
+}
+function resetPracticeFeedback(){
+  setPracticeStatus('', 'Ожидает проверки', '');
+  showPracticeDiagnostics([]);
+  renderPracticeConsoleReport({type:'info', title:'Ожидает проверки', message:'Здесь появятся результат проверки, найденные ошибки и рекомендации по исправлению. Правильный ответ не раскрывается.'});
+}
 async function checkPractice(topicId){
   const { topic, courseId } = topicIndex[topicId];
-  const code = $('codeInput').value.trim(); const out = $('outputArea');
-  if (!code) { out.innerHTML = '<span class="out-err">Редактор пуст.</span> Напишите код и нажмите «Проверить».'; return; }
-  let realOut = null, runErr = null;
+  const code = $('codeInput').value.trim();
+  const out = $('outputArea');
+  if (!code) {
+    const issues = ['Введите код в редактор.'];
+    setPracticeStatus('error', 'Ошибка: редактор пуст', '');
+    showPracticeDiagnostics(issues);
+    renderPracticeConsoleReport({type:'error', title:'Проверка не выполнена', message:'', error:'Редактор пуст.', issues});
+    return;
+  }
+  setPracticeStatus('', 'Проверяем решение…', '');
+  showPracticeDiagnostics([]);
+  renderPracticeConsoleReport({type:'info', title:'Проверяем решение…', message:'Анализируем требования задания и проверяем выполнение кода. Эталонный ответ не отображается.'});
+  const runLabel = $('runLabel');
+  if (runLabel) runLabel.textContent = courses[courseId].runnable ? 'Запуск и проверка' : courseId === 'html' ? 'Проверка HTML' : 'Статическая проверка';
+
+  let realOut = null, runErr = null, executionSkipped = false;
   if (courses[courseId].runnable) {
     const r = await runJS(code);
-    if (!r.skipped) { runErr = r.error || null; realOut = r.out; }
+    if (!r.skipped) { runErr = r.error || null; realOut = r.out ?? ''; }
+    else executionSkipped = true;
   }
-  if (runErr) { out.innerHTML = `<span class="out-err">❌ Ошибка выполнения:</span>\n${escapeHtml(runErr)}`; return; }
-  if (topic.content.check(code)) {
-    let html = '<span class="out-ok">✅ Задание выполнено верно!</span>\n\n';
-    if (realOut !== null) html += `<span class="out-dim">Вывод вашей программы:</span>\n${escapeHtml(realOut) || '(пусто)'}`;
-    else html += `<span class="out-dim">Ожидаемый вывод:</span>\n${escapeHtml(topic.content.expectedOutput)}`;
-    out.innerHTML = html;
-    markCompleted(topicId); $('nextBtn').style.display = 'block';
-    $('nextBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  } else {
-    let html = '<span class="out-err">❌ Пока не то.</span> Проверьте код и условие задания.';
-    if (realOut !== null) html += `\n\n<span class="out-dim">Вывод вашей программы:</span>\n${escapeHtml(realOut) || '(пусто)'}`;
-    out.innerHTML = html;
+  let structureOk = false;
+  try { structureOk = !!topic.content.check(code); }
+  catch (e) { runErr = runErr || ('Ошибка проверки задания: ' + (e.message || String(e))); }
+
+  const outputMatches = !(courseId === 'js' && realOut !== null) ||
+    String(realOut).replace(/\r\n/g, '\n').split('\n').map(x => x.trimEnd()).join('\n').trim() ===
+    String(topic.content.expectedOutput ?? '').replace(/\r\n/g, '\n').split('\n').map(x => x.trimEnd()).join('\n').trim();
+
+  if (runErr || !structureOk || !outputMatches) {
+    const issues = collectPracticeDiagnostics(topic, code, courseId, runErr, realOut);
+    const title = runErr ? 'Обнаружена ошибка выполнения' : 'Решение не прошло проверку';
+    setPracticeStatus('error', title, '');
+    showPracticeDiagnostics(issues);
+    renderPracticeConsoleReport({
+      type:'error',
+      title,
+      message:'Проверка не пройдена. Исправьте замечания ниже и запустите проверку повторно.',
+      error: runErr ? conciseRuntimeError(runErr) : 'Не выполнено одно из требований задания.',
+      issues,
+      note:'Готовый ответ не показывается.'
+    });
+    return;
   }
+
+  const successMessage = courses[courseId].runnable
+    ? 'Код выполнился без ошибок, обязательные элементы найдены, вывод соответствует заданию.'
+    : courseId === 'html'
+      ? 'Обязательные элементы HTML найдены. Внешний вид страницы доступен в предпросмотре.'
+      : 'Структура решения соответствует критериям задания. Полноценный запуск для этого языка пока не подключён.';
+  setPracticeStatus('success', 'Задание выполнено!', '');
+  showPracticeDiagnostics([]);
+  renderPracticeConsoleReport({
+    type:'success',
+    title:'Задание выполнено!',
+    message:successMessage,
+    output: realOut !== null ? (realOut || '(программа завершилась без вывода)') : null,
+    note: executionSkipped ? 'Автоматический запуск недоступен в этом браузере; проверка структуры пройдена.' : (realOut === null ? 'Проверка выполнена по критериям задания. Эталонный ответ не отображается.' : '')
+  });
+  markCompleted(topicId);
+  const next = $('nextBtn'); if (next) { next.style.display = 'block'; next.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 }
 
 function goToNextTopic(){
@@ -2460,42 +2363,25 @@ function markCompleted(id){
 }
 
 /* ================= ЕЖЕДНЕВНОЕ / ЕЖЕНЕДЕЛЬНОЕ ================= */
-function pickQuestions(n, courseId){
-  const a = (courseTheoryQuestions[courseId] || []).slice();
+function pickQuestions(n){
+  const a = allTheoryQuestions.slice();
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a.slice(0, n);
-}
-function chooseTaskCourse(n){
-  const programmingLanguages = ['js', 'python', 'java', 'ts', 'cpp', 'csharp', 'php'];
-  const eligible = programmingLanguages.filter(cid => (courseTheoryQuestions[cid] || []).length >= n);
-  if (!eligible.length) return null;
-  return eligible[Math.floor(Math.random() * eligible.length)];
 }
 function renderTask(kind){
   const daily = kind === 'daily';
   const title = daily ? 'Ежедневное задание' : 'Еженедельное задание';
-  const courseTitle = courses[taskCourseId] ? courses[taskCourseId].title : 'Неизвестный курс';
-  setLessonHeader(title, `Язык программирования: ${courseTitle}`, daily ? 'Daily' : 'Weekly', daily ? 'b-daily' : 'b-weekly', 0);
+  setLessonHeader(title, 'Ответьте верно на все вопросы', daily ? 'Daily' : 'Weekly', daily ? 'b-daily' : 'b-weekly', 0);
   $('lessonContent').innerHTML = `
-    <div class="task-desc"><strong>${title}</strong><br><span class="task-language">Язык программирования: ${escapeHtml(courseTitle)}</span></div>
+    <div class="task-desc"><strong>${title}:</strong> Ответьте правильно на все вопросы, чтобы выполнить задание (+${daily ? XP.daily : XP.weekly} XP).</div>
     <div>${quizHtml(taskQuestions, kind)}</div>
     <button class="btn btn-main btn-block" onclick="checkTask('${kind}')">Завершить задание</button>
     <div id="taskSummary" class="result-box"></div>`;
   showScreen('lesson'); taskMode = kind;
   $('lessonBack').onclick = () => showScreen('languages');
 }
-function startDailyTask(){
-  if (localStorage.getItem('dailyTaskCompletedDate') === todayKey()) { toast('Вы уже выполнили ежедневное задание сегодня!'); return; }
-  taskCourseId = chooseTaskCourse(3);
-  if (!taskCourseId) { toast('Пока нет курса с достаточным количеством вопросов'); return; }
-  taskQuestions = pickQuestions(3, taskCourseId); renderTask('daily');
-}
-function startWeeklyTask(){
-  if (localStorage.getItem('weeklyTaskCompletedDate') === weekKey()) { toast('Вы уже выполнили еженедельное задание!'); return; }
-  taskCourseId = chooseTaskCourse(5);
-  if (!taskCourseId) { toast('Пока нет курса с достаточным количеством вопросов'); return; }
-  taskQuestions = pickQuestions(5, taskCourseId); renderTask('weekly');
-}
+function startDailyTask(){ if (localStorage.getItem('dailyTaskCompletedDate') === todayKey()) { toast('Вы уже выполнили ежедневное задание сегодня!'); return; } taskQuestions = pickQuestions(3); renderTask('daily'); }
+function startWeeklyTask(){ if (localStorage.getItem('weeklyTaskCompletedDate') === weekKey()) { toast('Вы уже выполнили еженедельное задание!'); return; } taskQuestions = pickQuestions(5); renderTask('weekly'); }
 function checkTask(kind){
   const r = gradeQuiz(taskQuestions, kind);
   if (r.answered && r.all) {
@@ -2511,124 +2397,6 @@ function checkTask(kind){
     showResult('taskSummary', true, '🎉 Поздравляем! Задание выполнено.');
     $('taskSummary').insertAdjacentHTML('beforeend', '<br><br><button class="btn btn-main" onclick="showScreen(\'languages\')">Вернуться на главную</button>');
   } else showResult('taskSummary', false, r.answered ? 'Есть ошибки. Правильные ответы подсвечены — попробуйте ещё раз!' : 'Ответьте на все вопросы.');
-}
-
-/* ================= ОТЗЫВЫ И КОММЕНТАРИИ ================= */
-function setReviewRating(value){
-  newReviewRating = Math.max(1, Math.min(5, Number(value) || 5));
-  document.querySelectorAll('#reviewStars button').forEach(button => {
-    const active = Number(button.dataset.rating) <= newReviewRating;
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-pressed', String(Number(button.dataset.rating) === newReviewRating));
-  });
-}
-function reviewDate(dateValue){
-  const d = new Date(dateValue || Date.now());
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
-}
-function starsHtml(rating){
-  const count = Math.max(1, Math.min(5, Number(rating) || 5));
-  return `<span class="review-stars" aria-label="Оценка ${count} из 5">${'★'.repeat(count)}${'☆'.repeat(5-count)}</span>`;
-}
-function reviewCompactHtml(review){
-  return `<article class="review-preview"><div class="review-top"><span class="review-author">${escapeHtml(review.author || 'Гость')}</span>${starsHtml(review.rating)}<span class="review-date">${escapeHtml(reviewDate(review.date))}</span></div><p class="review-text">${escapeHtml(review.text || '')}</p><div class="review-actions"><button class="btn btn-soft" type="button" onclick="openReviewsScreen('${escapeHtml(review.id)}')">Написать комментарий (${(review.comments || []).length})</button></div></article>`;
-}
-function renderHomeReviews(){
-  const box = $('homeReviewsPreview');
-  if (!box) return;
-  if (!siteReviews.length) { box.innerHTML = '<div class="reviews-empty">Пока нет отзывов. Оставьте первый отзыв о CodeMaster!</div>'; return; }
-  box.innerHTML = siteReviews.slice(0, 3).map(reviewCompactHtml).join('');
-}
-function openReviewsScreen(reviewId){
-  selectedReviewForComment = reviewId || null;
-  if (reviewId) {
-    const index = siteReviews.findIndex(r => r.id === reviewId);
-    if (index >= 0) reviewPage = Math.floor(index / REVIEW_PAGE_SIZE) + 1;
-  }
-  showScreen('reviews');
-  if (reviewId) {
-    const card = $('review-' + reviewId);
-    if (card) card.scrollIntoView({ behavior:'smooth', block:'center' });
-    const input = $('commentInput-' + reviewId);
-    if (input) input.focus();
-  }
-}
-async function submitReview(event){
-  if (event) event.preventDefault();
-  const author = sanitizeInput(($('reviewAuthor') && $('reviewAuthor').value) || (profile && profile.name) || 'Гость').slice(0, 32) || 'Гость';
-  const message = sanitizeInput($('reviewText').value).slice(0, 1200);
-  if (message.length < 5) { toast('Напишите отзыв хотя бы из 5 символов'); return; }
-  const review = { id: makeLocalId(), author, rating:newReviewRating, text:message, date:new Date().toISOString(), comments:[] };
-  siteReviews.unshift(review); saveLocalReviews(); reviewPage = 1;
-  $('reviewText').value = '';
-  renderHomeReviews();
-  toast('Спасибо! Ваш отзыв добавлен.');
-  if (db && fs) {
-    try {
-      await fs.setDoc(fs.doc(db, 'siteReviews', review.id), { author:review.author, rating:review.rating, text:review.text, date:review.date, comments:[], createdAt:fs.serverTimestamp() });
-    } catch (e) { console.warn('Не удалось синхронизировать отзыв, он сохранён на этом устройстве:', e); }
-  }
-}
-function commentItemHtml(comment){
-  return `<div class="comment-item"><div class="comment-meta"><b>${escapeHtml(comment.author || 'Гость')}</b><span>${escapeHtml(reviewDate(comment.date))}</span></div><div class="comment-text">${escapeHtml(comment.text || '')}</div></div>`;
-}
-function reviewCardHtml(review){
-  const comments = Array.isArray(review.comments) ? review.comments : [];
-  const commentForm = selectedReviewForComment === review.id ? `<div class="comment-form"><label for="commentInput-${escapeHtml(review.id)}">Ваш комментарий</label><textarea id="commentInput-${escapeHtml(review.id)}" maxlength="700" placeholder="Напишите комментарий к этому отзыву..."></textarea><div class="review-actions"><button class="btn btn-main" type="button" onclick="submitReviewComment('${escapeHtml(review.id)}')">Отправить комментарий</button><button class="btn btn-soft" type="button" onclick="cancelReviewComment()">Отмена</button></div></div>` : '';
-  return `<article class="review-card" id="review-${escapeHtml(review.id)}"><div class="review-top"><span class="review-author">${escapeHtml(review.author || 'Гость')}</span>${starsHtml(review.rating)}<span class="review-date">${escapeHtml(reviewDate(review.date))}</span></div><p class="review-text">${escapeHtml(review.text || '')}</p><div class="review-comments"><h4>Комментарии (${comments.length})</h4>${comments.length ? comments.map(commentItemHtml).join('') : '<p class="comment-empty">Пока нет комментариев. Вы можете начать обсуждение.</p>'}</div><div class="review-actions"><button class="btn btn-soft" type="button" onclick="selectReviewForComment('${escapeHtml(review.id)}')">Написать комментарий</button></div>${commentForm}</article>`;
-}
-function renderReviews(){
-  const list = $('reviewsList');
-  if (!list) return;
-  siteReviews = siteReviews.filter(r => r && typeof r === 'object' && r.id && typeof r.text === 'string').sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
-  saveLocalReviews();
-  const pages = Math.max(1, Math.ceil(siteReviews.length / REVIEW_PAGE_SIZE));
-  reviewPage = Math.min(Math.max(1, reviewPage), pages);
-  const start = (reviewPage - 1) * REVIEW_PAGE_SIZE;
-  const visible = siteReviews.slice(start, start + REVIEW_PAGE_SIZE);
-  list.innerHTML = visible.length ? visible.map(reviewCardHtml).join('') : '<div class="reviews-empty">Пока нет отзывов. Вернитесь на главную страницу и оставьте первый отзыв.</div>';
-  const pager = $('reviewsPagination');
-  pager.innerHTML = pages > 1 ? `<button class="btn btn-soft" type="button" onclick="changeReviewPage(-1)" ${reviewPage <= 1 ? 'disabled' : ''}>← Предыдущая</button><span>Страница ${reviewPage} из ${pages} · отзывов: ${siteReviews.length}</span><button class="btn btn-soft" type="button" onclick="changeReviewPage(1)" ${reviewPage >= pages ? 'disabled' : ''}>Следующая →</button>` : `<span>Отзывов: ${siteReviews.length} · страница 1 из 1</span>`;
-}
-function changeReviewPage(delta){ reviewPage += Number(delta) || 0; selectedReviewForComment = null; renderReviews(); window.scrollTo({top:0,behavior:'smooth'}); }
-function selectReviewForComment(reviewId){ selectedReviewForComment = reviewId; renderReviews(); const input = $('commentInput-' + reviewId); if (input) input.focus(); }
-function cancelReviewComment(){ selectedReviewForComment = null; renderReviews(); }
-async function submitReviewComment(reviewId){
-  const review = siteReviews.find(r => r.id === reviewId);
-  const input = $('commentInput-' + reviewId);
-  if (!review || !input) return;
-  const message = sanitizeInput(input.value).slice(0, 700);
-  if (message.length < 2) { toast('Комментарий должен содержать не менее 2 символов'); return; }
-  const comment = { id:makeLocalId(), author:(profile && profile.name) || 'Гость', text:message, date:new Date().toISOString() };
-  if (!Array.isArray(review.comments)) review.comments = [];
-  review.comments.push(comment); saveLocalReviews();
-  selectedReviewForComment = null;
-  renderHomeReviews(); renderReviews();
-  toast('Комментарий добавлен.');
-  if (db && fs) {
-    try { await fs.setDoc(fs.doc(db, 'siteReviews', reviewId), { comments:fs.arrayUnion(comment) }, { merge:true }); }
-    catch (e) { console.warn('Не удалось синхронизировать комментарий, он сохранён на этом устройстве:', e); }
-  }
-}
-async function syncSiteReviews(){
-  if (!db || !fs) return;
-  try {
-    const q = fs.query(fs.collection(db, 'siteReviews'), fs.orderBy('createdAt', 'desc'), fs.limit(100));
-    const snap = await fs.getDocs(q);
-    const cloud = snap.docs.map(doc => {
-      const d = doc.data();
-      return { id:doc.id, author:String(d.author || 'Гость').slice(0,32), rating:Math.max(1,Math.min(5,Number(d.rating)||5)), text:String(d.text || '').slice(0,1200), date:d.date || (d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toISOString() : new Date().toISOString()), comments:Array.isArray(d.comments) ? d.comments : [] };
-    });
-    const cloudIds = new Set(cloud.map(r => r.id));
-    const localOnly = siteReviews.filter(r => !cloudIds.has(r.id));
-    for (const localReview of localOnly) {
-      try {
-        await fs.setDoc(fs.doc(db, 'siteReviews', localReview.id), { author:localReview.author || 'Гость', rating:localReview.rating || 5, text:localReview.text, date:localReview.date || new Date().toISOString(), comments:Array.isArray(localReview.comments) ? localReview.comments : [], createdAt:fs.serverTimestamp() });
-      } catch (writeError) { console.warn('Не удалось отправить локальный отзыв в облако:', writeError); break; }
-    }
-    siteReviews = cloud.concat(localOnly).sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
-    saveLocalReviews(); renderHomeReviews(); if (!$('reviewsScreen').classList.contains('hidden')) renderReviews();
-  } catch (e) { console.warn('Общие отзывы недоступны; используются локальные отзывы:', e); }
 }
 
 /* ================= СЕРТИФИКАТ ================= */
@@ -2715,7 +2483,6 @@ async function initFirebase(){
     db = fsMod.getFirestore(appMod.initializeApp(firebaseConfig)); fs = fsMod;
     syncState = 'online';
     await pullProgress();
-    await syncSiteReviews();
   } catch (e) {
     console.error('Firebase:', e); syncState = 'offline';
     toast('Облако недоступно — прогресс хранится только на этом устройстве');
@@ -2852,7 +2619,7 @@ async function restoreFromCode(){
 }
 function firstVisit(){ if (!profile.name && !store.get('askedName', false)) setTimeout(() => openProfile('profile'), 600); }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeProfile(); closeCertificate(); cancelReviewComment(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeProfile(); closeCertificate(); } });
 
 /* ================= СТАРТ ================= */
 touchStreak();
@@ -2989,8 +2756,8 @@ firstVisit();
       lead: 'Сейчас сайт открыт как файл с компьютера. Браузеры не разрешают ставить приложения из файла. Это защита, и обойти её нельзя.',
       sub: 'Что сделать (один раз, бесплатно):',
       steps: [
-        'Создайте репозиторий на <a href="https://github.com/new" target="_blank" rel="noopener">GitHub</a> и загрузите в корень репозитория все файлы из этого комплекта: index.html, manifest.webmanifest, sw.js и иконки.',
-        'В репозитории откройте Settings → Pages, выберите Deploy from a branch, ветку main и папку / (root), затем сохраните. Откройте выданный адрес вида <code>https://имя.github.io/репозиторий/</code> в Chrome или Edge.',
+        'Откройте <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> и перетащите на страницу всю папку <b>Shkola-Site</b>. Подробности в файле ПУБЛИКАЦИЯ.txt.',
+        'Откройте полученный адрес вида <code>https://название.netlify.app</code> в Chrome или Edge.',
         'Нажмите «Установить». Браузер создаст ярлык на рабочем столе.'
       ]
     },
@@ -2999,7 +2766,7 @@ firstVisit();
       lead: 'Браузер ставит приложения только с защищённых адресов, а адрес этого сайта начинается с http://.',
       sub: 'Что сделать:',
       steps: [
-        'Опубликуйте сайт через GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root). После публикации включите HTTPS в настройках Pages.',
+        'Опубликуйте сайт там, где есть https. Netlify и Firebase Hosting дают его бесплатно (см. файл ПУБЛИКАЦИЯ.txt).',
         'Откройте сайт по адресу https:// и нажмите «Установить».'
       ]
     },
